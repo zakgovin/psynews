@@ -1,7 +1,10 @@
 import hashlib
 import json
 import os
+import re
+import socket
 import ssl
+import subprocess
 import sys
 from contextlib import suppress
 from ftplib import FTP, FTP_TLS, Error, error_perm
@@ -27,6 +30,36 @@ class ExplicitFTPS(FTP_TLS):
             data_socket.close()
             raise
         return encrypted, size
+
+
+def certificate_hint(host, port):
+    # This separate connection stops at the handshake and sends no credentials.
+    address = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
+    hints = []
+    try:
+        peer = subprocess.run(
+            ["openssl", "s_client", "-connect", address, "-starttls", "ftp",
+             "-servername", host, "-verify_hostname", host, "-showcerts"],
+            stdin=subprocess.DEVNULL, capture_output=True, timeout=12,
+        )
+        certificate = re.search(rb"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", peer.stdout, re.S)
+        if certificate:
+            names = subprocess.run(
+                ["openssl", "x509", "-noout", "-subject", "-nameopt", "RFC2253", "-ext", "subjectAltName"],
+                input=certificate.group(), capture_output=True, timeout=4,
+            ).stdout.decode("ascii", errors="ignore")
+            dns_names = re.findall(r"DNS:([*A-Za-z0-9.-]+)", names)
+            if not dns_names:
+                dns_names = re.findall(r"(?:subject=|,)CN=([*A-Za-z0-9.-]+)", names)
+            if dns_names:
+                hints.append("Имена в сертификате FTPS: " + ", ".join(dict.fromkeys(dns_names)))
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    with suppress(OSError):
+        canonical, _, _ = socket.gethostbyname_ex(host)
+        if canonical.lower().rstrip(".") != host.lower().rstrip("."):
+            hints.append(f"Каноническое DNS-имя хоста: {canonical}")
+    return "; ".join(hints)
 
 
 def required(*names):
@@ -178,7 +211,12 @@ def main():
 
     with ExplicitFTPS(timeout=30, context=ssl.create_default_context()) as ftp:
         ftp.connect(host, port)
-        ftp.auth()
+        try:
+            ftp.auth()
+        except ssl.SSLCertVerificationError as error:
+            if error.verify_code == 62 and (hint := certificate_hint(host, port)):
+                error.add_note(hint)
+            raise
         ftp.login(user, password)
         ftp.prot_p()
         ftp.cwd(str(directory))
@@ -189,7 +227,7 @@ if __name__ == "__main__":
     try:
         main()
     except (ValueError, OSError, EOFError, Error) as error:
-        message = str(error) or type(error).__name__
+        message = "\n".join((str(error) or type(error).__name__, *getattr(error, "__notes__", ())))
         for name in ("PSYNEWS_FTPS_PASSWORD", "PSYNEWS_FTPS_USER"):
             if value := os.environ.get(name):
                 message = message.replace(value, "[скрыто]")
