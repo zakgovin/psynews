@@ -1,0 +1,275 @@
+---
+title: Браслет распознавал жесты новых пользователей по сигналам мышц
+original_title: A generic non-invasive neuromotor interface for human-computer interaction
+authors:
+- Patrick Kaifosh
+- Thomas R. Reardon
+- CTRL-labs at Reality Labs
+- Brian D. Allen
+- Chris Anderson
+- Sacha Arnoud
+- Rahul Arora
+- Mridu Atray
+- Lana Awad
+- Francisco Ayerbe
+- Christopher Baker
+- Nicholas Baker
+- Alexandre Barachant
+- Philip Bard
+- Wilman Pimentel Beltran
+- Adam Berenzweig
+- Rohin Bhasin
+- Joe Bienkowski
+- Sean Bittner
+- Luke Boegner
+- Anu Bolarinwa
+- Don Bosley
+- Matthew Bracaglia
+- Mario Bräcklein
+- Maclyn Brandwein
+- Joe Bravate
+- Matt Butler
+- Adam J. Calhoun
+- Chia-Jung Chang
+- Daniel Chenet
+- Joshua Chester
+- Rudi Chiarito
+- Rohan Chitnis
+- John Choi
+- Won Chun
+- Jeremiah Chung
+- James Connors
+- Jota Costa
+- Mark Cramer
+- Raven Cunningham
+- William F. Cusack
+- Nathan Danielson
+- Thomas J. Davidson
+- Bruno De Araujo
+- Bob DiMaiolo
+- Scott Draves
+- Alan Du
+- Zaina Edelson
+- Phina Enemuo
+- Mina Fahmi
+- Nariman Farsad
+- Ali Farshchian
+- Randy Feliz
+- Jake Fine
+- Emanuele Formento
+- Dustin Freeman
+- Jianing Fu
+- Jean-Christophe Gagnon-Audet
+- Rupesh Gajurel
+- Jonathan Gamutan
+- Sida Gao
+- Jonateal Garcia
+- Nathalie Therese Helene Gayraud
+- Minha Ghani
+- Sayan Ghosh
+- Vickram Gidwani
+- Danny Giebisch
+- Greg Gimler
+- Alexandre Gramfort
+- Lauren Grosberg
+- Bryn Gunther
+- Ning Guo
+- Chetan Gupta
+- Sinem Guven Kaya
+- Austin Ha
+- Katarina Hadjer
+- Carlos Xavier Hernández
+- Stav Hertz
+- Carl Hewitt
+- Daniel N. Hill
+- Kirak Hong
+- Lillian Hong
+- Helen Hou
+- Stepan Hruda
+- Alex Hsieh
+- Vivian Hsiung
+- Rongqing Huang
+- Yue Hui
+- Hazel Hulet
+- Shaker Islam
+- Vinay Jayaram
+- Connie Jiang
+- Xiaodong Jiang
+- Brooke Juarez
+- James Jaeyoon Jun
+- Na Young Jun
+- Nirag Kadakia
+- Nishant Kakar
+- Ajay Kamdar
+- Ta-Chu Kao
+- Steven Kober
+- TW Koh
+- Christina Shabu Koshy
+- Andrzej Lawn
+- Claire Lee
+- Jennifer Lee
+- JinHyung Lee
+- Juheui Amy Lee
+- Tiffanie Li
+- Jonathan Liao
+- Yingru Liu
+- Yuxuan Liu
+- Saar Lively
+- Kati London
+- Roddy Louie
+- Francisco Luongo
+- Attila Maczak
+- Niru Maheswaranathan
+- Michael Mandel
+- Jesse Marshall
+- Najja Marshall
+- Mirek Martincik
+- Nicolas Yvan Masse
+- Stephen McAnearney
+- Ashley McHugh
+- Jorge Aurelio Menendez
+- Josh Merel
+- David Miller
+- Ilya Milyavskiy
+- Ricardo Pio Monti
+- Sean Moore
+- Yonathan Morin
+- Brock Morrell
+- Dano Morrison
+- Anthony Moschella
+- Suman Mulumudi
+- Conner Muth
+- Krunal Naik
+- Norris Nakagaki
+- Ajay Nathan
+- Romario Nelson
+- Jimson Ngeo
+- Keven Nguyen
+- Luke O’Connor
+- Shay Ohayon
+- Garrick Orchard
+- Chris Osborn
+- Timothy M. Otchy
+- Emmanuella Owolabi
+- Adam M. Packer
+- Tejaswy Pailla
+- Julia Paredes
+- Sean Parker
+- Diogo Peixoto
+- Matias Perez
+- Zavion Perez
+- Adrien Piérard
+- Stephen M. Plaza
+- Natalie Plotkin
+- Eftychios Pnevmatikakis
+- Brandon Pool
+- Shanil Puri
+- Sunaina Rajani
+- Jose Ramirez Fuentes
+- Julian Ramos Rojas
+- Tanvi Ranjan
+- Devin Reardon
+- Jonathan Reid
+- Jason Reisman
+- Lain Warawao Nemo Mora y Rivera
+- Sebi Rolotti
+- Andrew Rosenkranz
+- Ian Roth
+- Likhon Roy
+- Ran Rubin
+- Alexander Rudnicki
+- Sam Russell
+- Abby Russo
+- James Sacra
+- Amir Sadoughi
+- Roxanna Salim
+- Aichatou Savane
+- Collin Schlager
+- David Schwab
+- Jeffrey Seely
+- Mike Seltzer
+- Nurettin Dorukhan Sergin
+- Ami Shah
+- Anish Shah
+- Philip Shamash
+- Vandita Sharma
+- Stephie Shen
+- Kevin Shi
+- Olivia Shiah
+- Yasmin Siahpoosh
+- Noor Siddiqi
+- Jeremy Simpson
+- Gagandip Singh
+- Viswanath Sivakumar
+- Jeff Smith
+- Seyyid Emre Sofuoglu
+- Ivy Jiyoung Song
+- Morgan Springer
+- Adrian Spurr
+- Fabio Stefanini
+- Connor Stout
+- Emanuel Strauss
+- Swetha Suresh
+- Ananya Suri
+- David Sussillo
+- Ziyi Tang
+- Vikram Tank
+- Jesslyn Tannady
+- Aliqyan Tapia
+- Tugce Tasci
+- Tiberiu Tesileanu
+- Aman Tiwari
+- Anoushka Tiwari
+- Calvin Tong
+- Blizelle Tormis
+- Julia Trabulsi
+- Migmar Tsering
+- Kyle Urquhart
+- Peter Walkington
+- Megan Wang
+- Renxiong Wang
+- Zhuo Wang
+- Christy Warden
+- Richard Warren
+- Claire L. Warriner
+- Ron J. Weiss
+- Daniel Z. Wetmore
+- Ezri White
+- Christopher Wiebe
+- Steve Williams
+- Yuguan Xing
+- Chris Ye
+- Akshay Yembarwar
+- Shuibenyang Yuan
+- Michael Zawadzki
+- Mingrui Zhang
+- Jiesi Zhao
+- Kevin Zheng
+- Joseph Zhong
+- Lei Zhou
+- Danny Zlobinsky
+journal: Nature
+published: '2025-07-23'
+doi: 10.1038/s41586-025-09255-w
+url: https://doi.org/10.1038/s41586-025-09255-w
+language: en
+peer_reviewed: true
+basis: abstract
+importance: 8
+importance_reason: Разработка проверяет перенос распознавания жестов между пользователями
+  и вклад индивидуальной настройки.
+tags:
+- инженерная
+- UX и юзабилити
+- ИИ и человек
+- описательное
+run: archive-2025
+---
+
+**Главное.** Можно ли управлять интерфейсом жестом без камеры или импланта? Авторы сделали браслет, который улавливал электрические сигналы мышц на запястье и по ним распознавал движение.
+
+**Что и как изучали.** Исследователи обучили модели на данных нескольких тысяч добровольцев. Затем новые пользователи выполняли задачи на навигацию, отдельные жесты и рукописный ввод. Модели должны были работать у людей, чьих данных они не видели при обучении.
+
+**Результаты.** Медианные результаты, то есть середины распределений, составили 0,66 попадания в цель в секунду при движении по экрану, 0,88 распознанного жеста в секунду в отдельной задаче и 20,9 слова в минуту при рукописном вводе. Для рукописи настройка модели на человека повысила результат на 16 процентов.
+
+**Ограничения.** Работа показывает, что один способ распознавания может работать у разных пользователей. Числа описывают конкретные тесты, и по ним нельзя судить о пользе такого ввода в других условиях или при длительном использовании.
