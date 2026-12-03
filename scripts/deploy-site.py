@@ -190,4 +190,11 @@ if __name__ == "__main__":
     try:
         main()
     except (ValueError, OSError, EOFError, Error) as error:
-        raise SystemExit(str(error)) from None
+        message = str(error) or type(error).__name__
+        for name in ("PSYNEWS_FTPS_PASSWORD", "PSYNEWS_FTPS_USER"):
+            if value := os.environ.get(name):
+                message = message.replace(value, "[скрыто]")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title=PsyNews FTPS::{escaped}")
+        raise SystemExit(message) from None
