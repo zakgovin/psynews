@@ -66,10 +66,10 @@ jobs:
           path: release
       - name: Check hosting or publish over FTPS
         env:
-          PSYNEWS_FTPS_HOST: ${{ vars.PSYNEWS_FTPS_HOST }}
-          PSYNEWS_FTPS_PORT: ${{ vars.PSYNEWS_FTPS_PORT }}
-          PSYNEWS_FTPS_USER: ${{ vars.PSYNEWS_FTPS_USER }}
-          PSYNEWS_FTPS_DIRECTORY: ${{ vars.PSYNEWS_FTPS_DIRECTORY }}
+          PSYNEWS_FTPS_HOST: ${{ vars.PSYNEWS_FTPS_HOST || secrets.PSYNEWS_FTPS_HOST }}
+          PSYNEWS_FTPS_PORT: ${{ vars.PSYNEWS_FTPS_PORT || secrets.PSYNEWS_FTPS_PORT }}
+          PSYNEWS_FTPS_USER: ${{ vars.PSYNEWS_FTPS_USER || secrets.PSYNEWS_FTPS_USER }}
+          PSYNEWS_FTPS_DIRECTORY: ${{ vars.PSYNEWS_FTPS_DIRECTORY || secrets.PSYNEWS_FTPS_DIRECTORY }}
           PSYNEWS_FTPS_PASSWORD: ${{ secrets.PSYNEWS_FTPS_PASSWORD }}
           PSYNEWS_CHECK_ONLY: ${{ inputs.operation == 'check' }}
         run: python3 scripts/deploy-site.py release

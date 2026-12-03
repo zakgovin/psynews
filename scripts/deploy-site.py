@@ -29,11 +29,12 @@ class ExplicitFTPS(FTP_TLS):
         return encrypted, size
 
 
-def required(name):
-    value = os.environ.get(name)
-    if not value:
-        raise ValueError(f"Заполните {name} в настройках GitHub Actions")
-    return value
+def required(*names):
+    values = tuple(os.environ.get(name, "") for name in names)
+    missing = [name for name, value in zip(names, values) if not value]
+    if missing:
+        raise ValueError(f"GitHub Actions не передал параметры {', '.join(missing)}")
+    return values
 
 
 def check_public_file(site, path, expected):
@@ -169,13 +170,11 @@ def main():
     build = Path(sys.argv[1])
     if not (build / "index.html").is_file() or not (build / "about/index.html").is_file():
         raise ValueError("Сборка отсутствует или неполна")
-    host = required("PSYNEWS_FTPS_HOST")
+    host, user, password = required("PSYNEWS_FTPS_HOST", "PSYNEWS_FTPS_USER", "PSYNEWS_FTPS_PASSWORD")
     port = int(os.environ.get("PSYNEWS_FTPS_PORT") or "21")
-    user = required("PSYNEWS_FTPS_USER")
     directory = PurePosixPath(os.environ.get("PSYNEWS_FTPS_DIRECTORY") or "/")
     if not directory.is_absolute() or ".." in directory.parts:
         raise ValueError("PSYNEWS_FTPS_DIRECTORY должен быть абсолютным путём внутри FTPS")
-    password = required("PSYNEWS_FTPS_PASSWORD")
 
     with ExplicitFTPS(timeout=30, context=ssl.create_default_context()) as ftp:
         ftp.connect(host, port)
