@@ -23,10 +23,9 @@ const months = monthLinks(notes, month);
     </ul>
   </details>
   <ol class="month-links" aria-label="Месяцы">
-    {months.map(({ number, month: value, label, url, hasNotes }) => (
+    {months.map(({ number, month: value, label, url }) => (
       <li>
         <a
-          class:list={{ 'has-notes': hasNotes }}
           href={url}
           aria-label={label}
           title={label}

@@ -118,8 +118,7 @@ ul { padding: 0; margin: 0; }
 .year-menu a { display: block; padding: 5px 9px; }
 .year-menu a[aria-current] { background: var(--tint); font-weight: 650; }
 .month-links { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
-.month-links a { color: var(--muted); text-decoration: none; }
-.month-links .has-notes { color: var(--link); font-weight: 650; }
+.month-links a { color: var(--link); font-weight: 650; text-decoration: none; }
 .month-links a[aria-current] { color: var(--link); background: var(--tint); font-weight: 750; }
 
 .feed-search { margin-block: 14px 0; }

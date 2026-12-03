@@ -26,14 +26,10 @@ export function monthLinks(notes: Note[], selectedMonth: string) {
   const year = selectedMonth.slice(0, 4);
   const populated = new Set(notes.map(({ data }) => data.published.slice(0, 7)));
 
-  return monthNumbers.map((number) => {
-    const month = `${year}-${number}`;
-    return {
-      number,
-      month,
-      label: formatMonth(month),
-      url: pathFor('months', month),
-      hasNotes: populated.has(month),
-    };
-  });
+  return [...populated].filter((month) => month.startsWith(`${year}-`)).sort().map((month) => ({
+    number: month.slice(5),
+    month,
+    label: formatMonth(month),
+    url: pathFor('months', month),
+  }));
 }
