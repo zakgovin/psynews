@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  models: read
 
 concurrency:
   group: psynews-review
@@ -27,7 +26,8 @@ jobs:
           persist-credentials: false
       - name: Compare draft claims with source abstracts
         env:
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PSYNEWS_REVIEW_MODEL: ${{ vars.PSYNEWS_REVIEW_MODEL }}
           PSYNEWS_DRAFTS: ${{ inputs.drafts }}
         run: |
           printf '%s' "$PSYNEWS_DRAFTS" > "$RUNNER_TEMP/psynews-drafts.json"

@@ -52,8 +52,10 @@ python3 -m pip install -r pipeline/requirements.txt
 python3 -m pipeline.collect --month 2026-11
 ```
 
-Запросы находятся в `config/topics.yaml`, список журналов — в `config/sources.yaml`. Команда собирает данные OpenAlex, Europe PMC, PubMed, Crossref, arXiv и PsyArXiv. `--direction игры` ограничивает пилот одной темой. `--source openalex` запускает один источник.
+Запросы находятся в `config/topics.yaml`, список журналов — в `config/sources.yaml`. Команда собирает данные OpenAlex, Europe PMC, PubMed, Crossref, arXiv, PsyArXiv и выбранные журналы PsyJournals. `--direction игры` ограничивает пилот одной темой. `--source openalex` запускает один источник.
 
-Локальный отчёт `.cache/psynews/2026-11.json` содержит источники, кандидатов, аннотации при наличии и совпадения с опубликованными работами. Ошибка источника даёт ненулевой код завершения и остаётся в отчёте. Прямой сбор с CyberLeninka и PsyJournals и получение открытого текста через Unpaywall и CORE пока требуют отдельных подключений.
+Локальный отчёт `.cache/psynews/2026-11.json` содержит источники, кандидатов, аннотации при наличии и совпадения с опубликованными работами. Ошибка источника даёт ненулевой код завершения и остаётся в отчёте. Прямой сбор с CyberLeninka и получение открытого текста через Unpaywall и CORE пока требуют отдельных подключений.
 
 В Actions доступен ручной workflow **Collect PsyNews candidates**. Он проверяет сбор за указанный месяц и записывает числа в сводку. Аннотации из локального отчёта служат материалом для дальнейшей проверки и остаются вне публикации. Для OpenAlex можно указать `OPENALEX_API_KEY` в GitHub Secrets, для Crossref — контактный `CROSSREF_MAILTO` в Variables.
+
+Для отдельной сверки выжимок по аннотации вручную запускается **Review PsyNews drafts**. Workflow использует секрет `OPENAI_API_KEY` и при необходимости переменную `PSYNEWS_REVIEW_MODEL`. Он возвращает вердикты по каждому DOI.
