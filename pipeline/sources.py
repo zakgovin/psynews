@@ -23,7 +23,7 @@ def date_value(value):
 
 
 def with_query(url, **params):
-    return f"{url}?{urlencode({k: v for k, v in params.items() if v is not None})}"
+    return f"{url}?{urlencode({k: v for k, v in params.items() if v is not None and v != ""})}"
 
 
 def fetch(url, decode=json.loads):
@@ -109,7 +109,7 @@ def europe_pmc(month, topics, _journals):
         query = f"FIRST_PDATE:[{first} TO {last}] AND ({text}) AND (SRC:MED OR SRC:PMC)"
         def request(cursor):
             response = fetch(with_query(
-                "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search",
+                "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
                 query=query, resultType="core", format="json", pageSize=100, cursorMark=cursor,
             ))
             return response["resultList"].get("result", []), response.get("nextCursorMark")
