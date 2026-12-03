@@ -1,0 +1,54 @@
+name: Collect PsyNews candidates
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Publication month (YYYY-MM)
+        type: string
+        required: true
+      direction:
+        description: One direction for a pilot, blank for all directions
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psynews-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: python -m pip install -r pipeline/requirements.txt
+      - name: Fetch and deduplicate candidates
+        env:
+          REQUESTED_MONTH: ${{ inputs.month }}
+          REQUESTED_DIRECTION: ${{ inputs.direction }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+        run: |
+          args=(--month "$REQUESTED_MONTH" --output .cache/psynews/run.json)
+          if [ -n "$REQUESTED_DIRECTION" ]; then
+            args+=(--direction "$REQUESTED_DIRECTION")
+          fi
+          python -m pipeline.collect "${args[@]}"
+      - name: Record counts and source coverage
+        if: always()
+        run: |
+          if [ ! -f .cache/psynews/run.json ]; then
+            exit 0
+          fi
+          python -m pipeline.report .cache/psynews/run.json >> "$GITHUB_STEP_SUMMARY"

@@ -3,3 +3,4 @@ dist/
 dist-demo/
 .astro/
 .cache/
+__pycache__/
