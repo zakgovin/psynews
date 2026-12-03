@@ -1,9 +1,10 @@
 import json
 import os
 import time
-from datetime import date
+from calendar import month_abbr
+from datetime import date, timedelta
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
@@ -135,6 +136,77 @@ def europe_pmc(month, topics, _journals):
             )
 
 
+def pubmed_date(record):
+    paths = (
+        "MedlineCitation/Article/ArticleDate[@DateType='Electronic']",
+        "PubmedData/History/PubMedPubDate[@PubStatus='epublish']",
+        "MedlineCitation/Article/Journal/JournalIssue/PubDate",
+        "PubmedData/History/PubMedPubDate[@PubStatus='ppublish']",
+    )
+    for path in paths:
+        parsed = record.find(path)
+        if parsed is None:
+            continue
+        year, month, day = (parsed.findtext(field, "") for field in ("Year", "Month", "Day"))
+        if month.isalpha():
+            month = next((str(i) for i, value in enumerate(month_abbr) if value == month[:3].title()), "")
+        if year.isdigit() and month.isdigit() and day.isdigit():
+            try:
+                return date(int(year), int(month), int(day)).isoformat()
+            except ValueError:
+                continue
+    return ""
+
+
+def pubmed_request(action, decode=json.loads, **params):
+    time.sleep(0.35)
+    return fetch(with_query(
+        f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/{action}.fcgi",
+        db="pubmed", tool="psynews", email=os.getenv("NCBI_EMAIL"), api_key=os.getenv("NCBI_API_KEY"),
+        **params,
+    ), decode)
+
+
+def pubmed(month, topics, _journals):
+    first, last = (day.replace("-", "/") for day in month)
+    for topic, terms in topics.items():
+        query = " OR ".join(f'"{term}"[Title/Abstract]' for term in terms)
+        query = f'({query}) AND ("{first}"[Date - Publication] : "{last}"[Date - Publication])'
+        hit = pubmed_request("esearch", term=query, retmode="json", retmax=0, usehistory="y")["esearchresult"]
+        total = int(hit["count"])
+        for offset in range(0, total, 100):
+            document = pubmed_request("efetch", ElementTree.fromstring,
+                query_key=hit["querykey"], WebEnv=hit["webenv"], retstart=offset, retmax=100, retmode="xml")
+            records = document.findall("PubmedArticle")
+            if not records:
+                raise SourceError("PubMed закончил постраничную выдачу раньше объявленного срока")
+            for row in records:
+                citation = row.find("MedlineCitation")
+                article = citation.find("Article")
+                kinds = [t.text or "" for t in article.findall("PublicationTypeList/PublicationType")]
+                if any(k.casefold() in {"editorial", "published erratum", "retraction of publication", "congress"}
+                       for k in kinds):
+                    continue
+                ids = {i.attrib.get("IdType"): i.text for i in row.findall("PubmedData/ArticleIdList/ArticleId")}
+                doi = normalize_doi(ids.get("doi"))
+                pmid = citation.findtext("PMID", "")
+                if not pmid:
+                    continue
+                title = article.find("ArticleTitle")
+                sections = article.findall("Abstract/AbstractText")
+                authors = [author.findtext("CollectiveName")
+                           or " ".join(filter(None, (author.findtext("ForeName"), author.findtext("LastName"))))
+                           for author in article.findall("AuthorList/Author")]
+                yield Work(
+                    title=clean("".join(title.itertext()) if title is not None else ""),
+                    published=pubmed_date(row), doi=doi, abstract=clean(" ".join("".join(s.itertext()) for s in sections)),
+                    url=f"https://doi.org/{doi}" if doi else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+                    identifiers=[f"MED:{pmid}"] + ([ids["pmc"]] if ids.get("pmc") else []),
+                    topics=[topic], journal=clean(article.findtext("Journal/Title")), authors=authors,
+                    source="pubmed", kind=", ".join(kinds), language=article.findtext("Language", ""),
+                )
+
+
 def crossref_date(row):
     for field in ("published-online", "published", "published-print", "issued"):
         parts = (row.get(field) or {}).get("date-parts", [[]])[0]
@@ -222,15 +294,16 @@ def arxiv(month, topics, _journals):
 
 def psyarxiv(month, topics, _journals):
     first, last = month
+    following = date.fromisoformat(last) + timedelta(days=1)
     url = with_query("https://api.osf.io/v2/preprints/", **{
-        "filter[provider]": "psyarxiv", "sort": "-date_published",
+        "filter[provider]": "psyarxiv",
+        "filter[date_published][gte]": f"{first}T00:00:00Z",
+        "filter[date_published][lt]": f"{following}T00:00:00Z",
     })
-    for row in cursor_pages(url, lambda next_url: _osf_page(next_url)):
+    for row in cursor_pages(url, _osf_page):
         attrs = row["attributes"]
         published = date_value(attrs.get("date_published"))
-        if published and published < first:
-            return
-        if not published or published > last or attrs.get("is_published") is False:
+        if not first <= published <= last or attrs.get("is_published") is False or attrs.get("date_withdrawn"):
             continue
         title = clean(attrs.get("title"))
         abstract = clean(attrs.get("description"))
@@ -239,14 +312,18 @@ def psyarxiv(month, topics, _journals):
         if not directions:
             continue
         href = row.get("links", {}).get("html")
-        doi = normalize_doi(attrs.get("doi"))
+        journal_doi = normalize_doi(attrs.get("doi"))
         if href:
-            yield Work(title=title, published=published, url=href, source="psyarxiv", doi=doi,
+            yield Work(title=title, published=published, url=href, source="psyarxiv",
                        identifiers=[f"osf:{row['id']}"], topics=directions, abstract=abstract,
-                       journal="PsyArXiv", peer_reviewed=False, kind="preprint", open_urls=[href])
+                       journal="PsyArXiv", peer_reviewed=False, kind="preprint", open_urls=[href],
+                       related_dois=[journal_doi] if journal_doi else [])
 
 
 def _osf_page(url):
+    target = urlsplit(url)
+    if target.scheme != "https" or target.hostname != "api.osf.io":
+        raise SourceError("OSF вернул ссылку пагинации за пределами API")
     response = fetch(url)
     return response["data"], response.get("links", {}).get("next")
 
@@ -254,6 +331,7 @@ def _osf_page(url):
 CLIENTS = {
     "openalex": openalex,
     "europe_pmc": europe_pmc,
+    "pubmed": pubmed,
     "crossref": crossref,
     "arxiv": arxiv,
     "psyarxiv": psyarxiv,

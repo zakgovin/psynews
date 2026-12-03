@@ -52,7 +52,7 @@ python3 -m pip install -r pipeline/requirements.txt
 python3 -m pipeline.collect --month 2026-11
 ```
 
-Запросы находятся в `config/topics.yaml`, список журналов — в `config/sources.yaml`. Команда собирает данные OpenAlex, Europe PMC с записями PubMed и PMC, Crossref, arXiv и PsyArXiv. `--direction игры` ограничивает пилот одной темой. `--source openalex` запускает один источник.
+Запросы находятся в `config/topics.yaml`, список журналов — в `config/sources.yaml`. Команда собирает данные OpenAlex, Europe PMC, PubMed, Crossref, arXiv и PsyArXiv. `--direction игры` ограничивает пилот одной темой. `--source openalex` запускает один источник.
 
 Локальный отчёт `.cache/psynews/2026-11.json` содержит источники, кандидатов, аннотации при наличии и совпадения с опубликованными работами. Ошибка источника даёт ненулевой код завершения и остаётся в отчёте. Прямой сбор с CyberLeninka и PsyJournals и получение открытого текста через Unpaywall и CORE пока требуют отдельных подключений.
 

@@ -7,6 +7,11 @@ on:
         description: Publication month (YYYY-MM)
         type: string
         required: true
+      source:
+        description: One source for diagnostics
+        type: choice
+        options: [all, openalex, europe_pmc, pubmed, crossref, arxiv, psyarxiv]
+        default: all
       direction:
         description: One direction for a pilot, blank for all directions
         type: string
@@ -37,10 +42,14 @@ jobs:
         env:
           REQUESTED_MONTH: ${{ inputs.month }}
           REQUESTED_DIRECTION: ${{ inputs.direction }}
+          REQUESTED_SOURCE: ${{ inputs.source }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
         run: |
           args=(--month "$REQUESTED_MONTH" --output .cache/psynews/run.json)
+          if [ "$REQUESTED_SOURCE" != all ]; then
+            args+=(--source "$REQUESTED_SOURCE")
+          fi
           if [ -n "$REQUESTED_DIRECTION" ]; then
             args+=(--direction "$REQUESTED_DIRECTION")
           fi
