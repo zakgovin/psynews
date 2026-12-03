@@ -32,11 +32,20 @@ const filters = [
           <div class="facets">
             {filters.map(({ key, label, all, options }) => (
               <div class="facet">
-                <label for={`filter-${key}`}>{label}</label>
-                <select name={key} id={`filter-${key}`}>
-                  <option value="">{all}</option>
-                  {options.map((option) => <option value={option}>{option}</option>)}
-                </select>
+                <span class="facet-label" id={`filter-${key}`}>{label}</span>
+                <details class="facet-picker" name="feed-filters">
+                  <summary aria-labelledby={`filter-${key} filter-${key}-value`}>
+                    <span id={`filter-${key}-value`} data-all={all}>{all}</span>
+                  </summary>
+                  <fieldset class="facet-options" aria-labelledby={`filter-${key}`}>
+                    {options.map((option) => (
+                      <label>
+                        <input type="checkbox" name={key} value={option} />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </details>
               </div>
             ))}
             <button type="reset" class="clear-filters">Сбросить</button>

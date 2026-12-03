@@ -1,9 +1,11 @@
 type Hit = { data(): Promise<{ meta: { id: string } }> };
+type Filters = Record<string, { any: string[] }>;
 type Pagefind = {
-  search(query: string | null, options: { filters: Record<string, string> }): Promise<{ results: Hit[] }>;
+  search(query: string | null, options: { filters: Filters }): Promise<{ results: Hit[] }>;
 };
 
 const resultsPerPage = 12;
+const filterNames = ['tag', 'year', 'type'];
 
 export function initSearch() {
   const panel = document.querySelector<HTMLDetailsElement>('#search-panel');
@@ -17,6 +19,7 @@ export function initSearch() {
 
   const indexUrl = form.dataset.index!;
   const notesUrl = form.dataset.notes!;
+  const pickers = Array.from(form.querySelectorAll<HTMLDetailsElement>('.facet-picker'));
   let index: Promise<Pagefind> | undefined;
   let request = new AbortController();
   let timeout: ReturnType<typeof setTimeout>;
@@ -64,9 +67,13 @@ export function initSearch() {
   async function search(signal: AbortSignal) {
     const data = new FormData(form!);
     const query = String(data.get('query')).trim();
-    const filters = Object.fromEntries(
-      ['tag', 'year', 'type'].map((name) => [name, String(data.get(name))]).filter(([, value]) => value),
-    );
+    const filters: Filters = {};
+    for (const name of filterNames) {
+      const label = form!.querySelector<HTMLElement>(`#filter-${name}-value`)!;
+      const values = data.getAll(name).map(String);
+      if (values.length > 0) filters[name] = { any: values };
+      label.textContent = values.length > 1 ? `Выбрано ${values.length}` : values[0] ?? label.dataset.all!;
+    }
     const active = query.length > 0 || Object.keys(filters).length > 0;
     feed!.hidden = active;
     results!.hidden = !active;
@@ -105,9 +112,26 @@ export function initSearch() {
     event.preventDefault();
     schedule();
   });
-  form.addEventListener('reset', () => schedule());
+  form.addEventListener('reset', () => {
+    for (const picker of pickers) picker.open = false;
+    schedule();
+  });
   form.addEventListener('input', (event) => {
-    schedule(event.target instanceof HTMLInputElement ? 180 : 0);
+    schedule(event.target instanceof HTMLInputElement && event.target.type === 'search' ? 180 : 0);
+  });
+  function closeOutside(event: Event) {
+    const picker = pickers.find(({ open }) => open);
+    if (picker && event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const picker = pickers.find(({ open }) => open);
+    if (!picker) return;
+    event.preventDefault();
+    picker.open = false;
+    picker.querySelector('summary')?.focus();
   });
   more.addEventListener('click', () => { void showNext(request.signal); });
 }
