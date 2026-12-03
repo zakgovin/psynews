@@ -1,0 +1,78 @@
+name: PsyNews
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Build, check hosting, or deploy
+        type: choice
+        options:
+          - build
+          - check
+          - deploy
+        default: build
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psynews-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PSYNEWS_DEMO: '0'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build and verify
+        working-directory: site
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          python3 ../scripts/check-site.py dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: psynews
+          path: site/dist/
+          if-no-files-found: error
+
+  deploy:
+    if: github.event_name == 'push' || inputs.operation != 'build'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: psynews
+          path: release
+      - name: Check hosting or publish over FTPS
+        env:
+          PSYNEWS_FTPS_HOST: ${{ vars.PSYNEWS_FTPS_HOST }}
+          PSYNEWS_FTPS_PORT: ${{ vars.PSYNEWS_FTPS_PORT }}
+          PSYNEWS_FTPS_USER: ${{ vars.PSYNEWS_FTPS_USER }}
+          PSYNEWS_FTPS_DIRECTORY: ${{ vars.PSYNEWS_FTPS_DIRECTORY }}
+          PSYNEWS_FTPS_PASSWORD: ${{ secrets.PSYNEWS_FTPS_PASSWORD }}
+          PSYNEWS_CHECK_ONLY: ${{ inputs.operation == 'check' }}
+        run: python3 scripts/deploy-site.py release
+      - name: Check Game Gestalt homepage
+        if: github.event_name == 'push' || inputs.operation == 'deploy'
+        run: curl --fail --silent --show-error --max-time 15 --output /dev/null https://gamegestalt.net/

@@ -1,0 +1,38 @@
+---
+import { archiveYears, monthLinks, startMonth } from '../lib/archive';
+import { pathFor, type Note } from '../lib/notes';
+
+interface Props {
+  notes: Note[];
+  month: string;
+  position: 'top' | 'bottom';
+}
+
+const { notes, month, position } = Astro.props;
+const year = month.slice(0, 4);
+const years = archiveYears(notes);
+const months = monthLinks(notes, month);
+---
+<nav class:list={['month-nav', { 'month-nav-bottom': position === 'bottom' }]} aria-label={position === 'top' ? 'Период в начале ленты' : 'Период в конце ленты'}>
+  <details class="year-picker" name="archive-year">
+    <summary aria-label={`Выбрать год, сейчас ${year}`}>{year}</summary>
+    <ul class="year-menu" aria-label="Годы">
+      {years.map((option) => (
+        <li><a href={pathFor('months', startMonth(notes, option))} aria-current={option === year ? 'true' : undefined}>{option}</a></li>
+      ))}
+    </ul>
+  </details>
+  <ol class="month-links" aria-label="Месяцы">
+    {months.map(({ number, month: value, label, url, hasNotes }) => (
+      <li>
+        <a
+          class:list={{ 'has-notes': hasNotes }}
+          href={url}
+          aria-label={label}
+          title={label}
+          aria-current={value === month ? 'page' : undefined}
+        >{number}</a>
+      </li>
+    ))}
+  </ol>
+</nav>

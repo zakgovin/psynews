@@ -1,0 +1,16 @@
+---
+import MonthFeed from '../../components/MonthFeed.astro';
+import { archiveYears, monthNumbers } from '../../lib/archive';
+import { listNotes, type Note } from '../../lib/notes';
+
+export async function getStaticPaths() {
+  const notes = await listNotes();
+  return archiveYears(notes).flatMap((year) => monthNumbers.map((number) => ({
+    params: { month: `${year}-${number}` },
+    props: { notes },
+  })));
+}
+
+const { notes } = Astro.props as { notes: Note[] };
+---
+<MonthFeed notes={notes} month={Astro.params.month!} />

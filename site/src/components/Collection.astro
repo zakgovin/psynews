@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteArticle from './NoteArticle.astro';
+import { noteCount, type Note } from '../lib/notes';
+
+interface Props {
+  title: string;
+  notes: Note[];
+  backHref: string;
+  backText: string;
+}
+
+const { title, notes, backHref, backText } = Astro.props;
+---
+<Base title={title}>
+  <section class="shell collection">
+    <a class="back-link" href={backHref}><span aria-hidden="true">←</span> {backText}</a>
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p>{noteCount(notes.length)}</p>
+    </header>
+    <slot />
+    <div class="feed-list">
+      {notes.map((note) => <NoteArticle note={note} />)}
+      {!notes.length && <p class="empty-state">Здесь пока нет выжимок.</p>}
+    </div>
+  </section>
+</Base>

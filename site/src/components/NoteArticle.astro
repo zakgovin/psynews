@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import { formatDate, notePath, pathFor, studyType, tagsOf, type Note } from '../lib/notes';
+
+interface Props {
+  note: Note;
+  single?: boolean;
+}
+
+const { note, single = false } = Astro.props;
+const { data } = note;
+const { Content } = await render(note);
+const month = data.published.slice(0, 7);
+const original = data.doi ? `https://doi.org/${data.doi}` : data.url;
+const type = studyType(note);
+const visibleTags = tagsOf(note).filter((tag) => tag !== type && tag !== 'препринт');
+---
+<article
+  class="note-article"
+  data-note-id={note.id}
+  data-pagefind-body={single || undefined}
+  data-pagefind-meta={single ? 'id[data-note-id]' : undefined}
+  data-pagefind-filter={single ? 'year[data-year]' : undefined}
+  data-year={single ? month.slice(0, 4) : undefined}
+>
+  <header>
+    {single ? <h1 class="note-title">{data.title}</h1> : <h2 class="note-title"><a href={notePath(note)}>{data.title}</a></h2>}
+  </header>
+  <div class="note-body">
+    <Content />
+  </div>
+  <details class="note-details">
+    <summary>Об исследовании</summary>
+    <div class="note-details-content">
+      <div class="card-meta">
+        <time datetime={data.published}>{formatDate(data.published)}</time>
+        <a class="study-type" href={pathFor('tags', type)} data-pagefind-filter="type, tag">{type}</a>
+      </div>
+      <p class="original-title" lang={data.language}><a href={original}>{data.original_title}</a></p>
+      <p class="bibliography">
+        <span>{data.authors.join(', ')}</span>
+        <span>{data.journal}</span>
+      </p>
+      <div class="source-labels">
+        {!data.peer_reviewed && (
+          <a class="preprint-label" href={pathFor('tags', 'препринт')} data-pagefind-filter="tag[data-tag]" data-tag="препринт">
+            Препринт, не рецензировано
+          </a>
+        )}
+        <span data-pagefind-ignore>{data.basis === 'fulltext' ? 'По полному тексту' : 'По аннотации'}</span>
+      </div>
+    </div>
+  </details>
+  <footer class="note-footer">
+    <ul class="tags" aria-label="Теги">
+      {visibleTags.map((tag) => <li><a href={pathFor('tags', tag)} data-pagefind-filter="tag">{tag}</a></li>)}
+    </ul>
+  </footer>
+</article>

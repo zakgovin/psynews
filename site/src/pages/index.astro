@@ -1,0 +1,8 @@
+---
+import MonthFeed from '../components/MonthFeed.astro';
+import { startMonth } from '../lib/archive';
+import { listNotes } from '../lib/notes';
+
+const notes = await listNotes();
+---
+<MonthFeed notes={notes} month={startMonth(notes)} home />

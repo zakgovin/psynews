@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import MonthNavigation from './MonthNavigation.astro';
+import NoteArticle from './NoteArticle.astro';
+import { formatMonth, pathFor, tagOptions, typeOptions, yearOptions, type Note } from '../lib/notes';
+
+interface Props {
+  notes: Note[];
+  month: string;
+  home?: boolean;
+}
+
+const { notes, month, home = false } = Astro.props;
+const selected = notes.filter(({ data }) => data.published.startsWith(month));
+const filters = [
+  { key: 'tag', label: 'Тег', all: 'Все теги', options: tagOptions(notes) },
+  { key: 'year', label: 'Год', all: 'Все годы', options: yearOptions(notes) },
+  { key: 'type', label: 'Тип исследования', all: 'Все типы', options: typeOptions(notes) },
+];
+---
+<Base title={home ? undefined : formatMonth(month)}>
+  <section class="shell month-feed" aria-label={formatMonth(month)}>
+    <MonthNavigation notes={notes} month={month} position="top" />
+    {notes.length > 0 && !import.meta.env.DEV && (
+      <details class="feed-search" id="search-panel" hidden>
+        <summary>Поиск и фильтры</summary>
+        <form id="feed-search" role="search" data-index={`${pathFor()}pagefind/pagefind.js`} data-notes={pathFor('notes')}>
+          <div class="search-field">
+            <label class="sr-only" for="query">Поиск по выжимкам</label>
+            <input type="search" id="query" name="query" placeholder="Поиск по выжимкам" autocomplete="off" />
+          </div>
+          <div class="facets">
+            {filters.map(({ key, label, all, options }) => (
+              <div class="facet">
+                <label for={`filter-${key}`}>{label}</label>
+                <select name={key} id={`filter-${key}`}>
+                  <option value="">{all}</option>
+                  {options.map((option) => <option value={option}>{option}</option>)}
+                </select>
+              </div>
+            ))}
+            <button type="reset" class="clear-filters">Сбросить</button>
+          </div>
+        </form>
+      </details>
+    )}
+    <div class="feed-list" id="feed-list">
+      {selected.map((note) => <NoteArticle note={note} />)}
+      {!selected.length && <p class="empty-state">За этот месяц выжимок пока нет.</p>}
+    </div>
+    <section class="search-results" id="search-results" aria-label="Результаты поиска" hidden>
+      <p class="search-status" id="search-status" role="status"></p>
+      <div class="feed-list" id="search-list"></div>
+      <button type="button" class="more-results" id="more-results" hidden>Показать ещё</button>
+    </section>
+    <MonthNavigation notes={notes} month={month} position="bottom" />
+  </section>
+</Base>
+<script>
+  import { initSearch } from '../lib/search';
+
+  initSearch();
+</script>

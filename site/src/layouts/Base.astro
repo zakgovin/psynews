@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { currentYear } from '../lib/archive';
+import { isDemo, pathFor } from '../lib/notes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const { title, canonical, description = 'Короткие выжимки из научных работ по психологии.' } = Astro.props;
+const home = pathFor();
+const about = pathFor('about');
+const brand = 'Game Gestalt | Новости психологии';
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {isDemo && <meta name="robots" content="noindex" />}
+    <title>{title ? `${title} — ${brand}` : brand}</title>
+    <link rel="icon" type="image/png" href={`${home}favicon.png`} />
+    {canonical && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('psynews-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Preferences still apply for the current page if storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="site-header">
+      <div class="shell header-layout">
+        <a class="brand" href={home} aria-label={`${brand}, главная`}>
+          <img src={`${home}gamegestalt-logo.png`} width="42" height="42" alt="" />
+          <span>{brand}</span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href={home} aria-current={current === home || current.startsWith(pathFor('months')) ? 'page' : undefined}>Лента</a>
+          <a href={about} aria-current={current === about ? 'page' : undefined}>О проекте</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="toggle-theme" aria-label="Тёмная тема" aria-pressed="false" hidden>
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-layout">
+        <p>© {currentYear} <a href="https://gamegestalt.net/">Game Gestalt</a> | Zakhar Govin</p>
+      </div>
+    </footer>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('#toggle-theme')!;
+      const scheme = matchMedia('(prefers-color-scheme: dark)');
+
+      function darkMode() {
+        const preference = document.documentElement.dataset.theme;
+        return preference ? preference === 'dark' : scheme.matches;
+      }
+
+      function updateButton() {
+        themeButton.setAttribute('aria-pressed', String(darkMode()));
+      }
+
+      updateButton();
+      themeButton.hidden = false;
+      scheme.addEventListener('change', updateButton);
+      themeButton.addEventListener('click', () => {
+        const theme = darkMode() ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem('psynews-theme', theme);
+        } catch {
+          // The selected theme remains active until navigation.
+        }
+        updateButton();
+      });
+    </script>
+  </body>
+</html>
