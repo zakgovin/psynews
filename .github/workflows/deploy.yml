@@ -72,7 +72,12 @@ jobs:
           PSYNEWS_FTPS_DIRECTORY: ${{ vars.PSYNEWS_FTPS_DIRECTORY || secrets.PSYNEWS_FTPS_DIRECTORY }}
           PSYNEWS_FTPS_PASSWORD: ${{ secrets.PSYNEWS_FTPS_PASSWORD }}
           PSYNEWS_CHECK_ONLY: ${{ inputs.operation == 'check' }}
-        run: python3 scripts/deploy-site.py release
+        run: |
+          # cPanel advertises this alias. TLS is issued to the provider's server name.
+          if [ "$PSYNEWS_FTPS_HOST" = "ftp.gamech.wiki" ]; then
+            export PSYNEWS_FTPS_HOST=premium250-4.web-hosting.com
+          fi
+          python3 scripts/deploy-site.py release
       - name: Check Game Gestalt homepage
         if: github.event_name == 'push' || inputs.operation == 'deploy'
         run: curl --fail --silent --show-error --max-time 15 --output /dev/null https://gamegestalt.net/
