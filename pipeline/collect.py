@@ -18,7 +18,7 @@ from .sources import CLIENTS, SourceError
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE_GAPS = [
-    "Прямой сбор с CyberLeninka и PsyJournals пока не подключён",
+    "Прямой сбор с CyberLeninka пока недоступен, PsyJournals ограничен выбранными журналами",
     "Unpaywall и CORE пока не подключены для получения открытого текста",
 ]
 

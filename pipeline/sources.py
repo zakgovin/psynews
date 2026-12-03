@@ -2,6 +2,7 @@ import json
 import os
 import time
 from calendar import month_abbr
+from html.parser import HTMLParser
 from datetime import date, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
@@ -75,7 +76,8 @@ def openalex(month, topics, _journals):
             def request(cursor):
                 response = fetch(with_query(
                     "https://api.openalex.org/works",
-                    search=term, filter=f"from_publication_date:{first},to_publication_date:{last}",
+                    filter=f"from_publication_date:{first},to_publication_date:{last},"
+                    f"type:article|review|preprint,title_and_abstract.search:{term}",
                     select=fields, cursor=cursor, api_key=key, **{"per-page": 200},
                 ))
                 return response["results"], response["meta"].get("next_cursor")
@@ -328,6 +330,69 @@ def _osf_page(url):
     return response["data"], response.get("links", {}).get("next")
 
 
+class PsyJournalsPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta = {}
+        self.published = ""
+        self.abstract = []
+        self.abstract_divs = 0
+
+    def handle_starttag(self, tag, attrs):
+        info = dict(attrs)
+        if tag == "meta" and info.get("name", "").startswith("citation_") and info.get("content"):
+            self.meta.setdefault(info["name"], []).append(info["content"])
+        if tag == "time" and info.get("itemprop") == "datePublished":
+            self.published = date_value(info.get("datetime"))
+        if tag == "div" and (self.abstract_divs or info.get("itemprop") == "abstract"):
+            self.abstract_divs += 1
+        if self.abstract_divs and tag in {"p", "br"}:
+            self.abstract.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "div" and self.abstract_divs:
+            self.abstract_divs -= 1
+
+    def handle_data(self, data):
+        if self.abstract_divs:
+            self.abstract.append(data)
+
+    def value(self, name):
+        return clean(self.meta.get(name, [""])[0])
+
+
+def psyjournals(month, topics, journals):
+    first, last = month
+    year = first[:4]
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    for journal in journals.values():
+        slug = journal.get("psyjournals")
+        directions = sorted(set(journal["topics"]) & set(topics))
+        if not slug or not directions:
+            continue
+        tree = fetch(f"https://psyjournals.ru/sitemap_journals_{quote(slug)}.xml", ElementTree.fromstring)
+        prefix = f"https://psyjournals.ru/journals/{slug}/archive/{year}_"
+        links = sorted({
+            element.text for element in tree.iter(ns + "loc")
+            if element.text and element.text.startswith(prefix)
+            and "/" in element.text.removeprefix(prefix).rstrip("/")
+        })
+        for url in links:
+            time.sleep(0.35)
+            page = PsyJournalsPage()
+            page.feed(fetch(url, lambda body: body.decode("utf-8")))
+            if not first <= page.published <= last:
+                continue
+            doi = normalize_doi(page.value("citation_doi"))
+            yield Work(
+                title=page.value("citation_title"), published=page.published, url=url, source="psyjournals",
+                identifiers=[url], topics=directions, doi=doi, authors=page.meta.get("citation_author", []),
+                journal=page.value("citation_journal_title"), abstract=clean("".join(page.abstract)),
+                language="ru", kind="journal-article",
+                open_urls=[page.value("citation_pdf_url")] if page.value("citation_pdf_url") else [],
+            )
+
+
 CLIENTS = {
     "openalex": openalex,
     "europe_pmc": europe_pmc,
@@ -335,4 +400,5 @@ CLIENTS = {
     "crossref": crossref,
     "arxiv": arxiv,
     "psyarxiv": psyarxiv,
+    "psyjournals": psyjournals,
 }

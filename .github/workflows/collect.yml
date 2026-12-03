@@ -10,7 +10,7 @@ on:
       source:
         description: One source for diagnostics
         type: choice
-        options: [all, openalex, europe_pmc, pubmed, crossref, arxiv, psyarxiv]
+        options: [all, openalex, europe_pmc, pubmed, crossref, arxiv, psyarxiv, psyjournals]
         default: all
       direction:
         description: One direction for a pilot, blank for all directions

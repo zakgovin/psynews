@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -45,9 +46,19 @@ def model_verdict(token, draft, source):
     for attempt in range(3):
         try:
             with urlopen(request, timeout=60) as response:
-                completion = json.load(response)["choices"][0]["message"]["content"]
-                result = json.loads(completion)
-                if result.get("verdict") not in {"pass", "fail"} or not isinstance(result.get("reasons"), list):
+                try:
+                    completion = json.load(response)["choices"][0]["message"]["content"]
+                except (ValueError, KeyError, TypeError, IndexError):
+                    content_type = response.headers.get_content_type()
+                    raise SourceError(f"GitHub Models вернул ответ вне формата Chat Completions ({content_type})") from None
+                if not isinstance(completion, str):
+                    raise SourceError("В ответе модели нет текста вердикта")
+                fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", completion.strip(), flags=re.S)
+                try:
+                    result = json.loads(fenced[1] if fenced else completion)
+                except ValueError:
+                    raise SourceError("Модель вернула вердикт вне формата JSON") from None
+                if not isinstance(result, dict) or result.get("verdict") not in {"pass", "fail"} or not isinstance(result.get("reasons"), list):
                     raise SourceError("Модель вернула ответ без явного вердикта")
                 return result
         except HTTPError as error:
@@ -66,7 +77,11 @@ def main():
     token = os.environ.get("GITHUB_MODELS_TOKEN")
     if not token:
         raise SourceError("Для независимой сверки нужен доступ GitHub Models")
-    drafts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    raw = Path(sys.argv[1]).read_text(encoding="utf-8")
+    try:
+        drafts = json.loads(raw)
+    except ValueError:
+        raise SourceError("В workflow не передан корректный JSON со списком выжимок") from None
     if not isinstance(drafts, list) or not drafts:
         raise SourceError("Нет выжимок для сверки")
     failures = 0

@@ -7,9 +7,9 @@ journals:
   "0022-3514": {name: Journal of Personality and Social Psychology, topics: [общая, социальная]}
   "0965-2140": {name: Addiction, topics: [зависимости]}
   "0165-0327": {name: Journal of Affective Disorders, topics: [депрессия]}
-  "2072-7593": {name: Экспериментальная психология, topics: [общая]}
-  "2221-1527": {name: Социальная психология и общество, topics: [социальная]}
-  "1814-2052": {name: Культурно-историческая психология, topics: [общая, социальная]}
+  "2072-7593": {name: Экспериментальная психология, psyjournals: exppsy, topics: [общая]}
+  "2221-1527": {name: Социальная психология и общество, psyjournals: sps, topics: [социальная]}
+  "1814-2052": {name: Культурно-историческая психология, psyjournals: chp, topics: [общая, социальная]}
 europe_pmc_topics: [игры, зависимости, выгорание, депрессия]
 pubmed_topics: [игры, зависимости, выгорание, депрессия]
 arxiv_topics: [игры, геймдев, инженерная]
