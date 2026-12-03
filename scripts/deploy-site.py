@@ -32,6 +32,23 @@ class ExplicitFTPS(FTP_TLS):
         return encrypted, size
 
 
+def verified_ptr_name(host, port):
+    # Report a name only after forward DNS maps it back to this server and TLS verifies.
+    try:
+        address = socket.gethostbyname(host)
+        candidate = socket.gethostbyaddr(address)[0]
+        if candidate.lower().rstrip(".") == host.lower().rstrip("."):
+            return None
+        if address not in socket.gethostbyname_ex(candidate)[2]:
+            return None
+        with ExplicitFTPS(timeout=8, context=ssl.create_default_context()) as peer:
+            peer.connect(candidate, port)
+            peer.auth()
+        return candidate
+    except (OSError, EOFError, Error):
+        return None
+
+
 def certificate_hint(host, port):
     # This separate connection stops at the handshake and sends no credentials.
     address = f"[{host}]:{port}" if ":" in host else f"{host}:{port}"
@@ -59,6 +76,8 @@ def certificate_hint(host, port):
         canonical, _, _ = socket.gethostbyname_ex(host)
         if canonical.lower().rstrip(".") != host.lower().rstrip("."):
             hints.append(f"Каноническое DNS-имя хоста: {canonical}")
+    if verified := verified_ptr_name(host, port):
+        hints.append(f"Имя этого сервера с проверенной цепочкой и именем TLS: {verified}")
     return "; ".join(hints)
 
 
