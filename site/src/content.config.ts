@@ -22,7 +22,7 @@ const notes = defineCollection({
     original_title: text,
     authors: z.array(text).min(1),
     journal: text,
-    published: z.iso.date(),
+    published: z.union([z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]),
     doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).nullable(),
     url: z.url({ protocol: /^https?$/ }),
     language: z.string().regex(/^[a-z]{2}(?:-[A-Za-z0-9]+)*$/),

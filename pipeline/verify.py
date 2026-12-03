@@ -30,7 +30,8 @@ def verify(path, first, last, candidates, vocabulary, evidence):
     body = match[2]
     issues = []
     published = str(meta.get("published", ""))
-    if not first <= published <= last or published[:7].replace("-", "/") != f"{path.parent.parent.name}/{path.parent.name}":
+    comparison_date = f"{published}-01" if len(published) == 7 else published
+    if not first <= comparison_date <= last or published[:7].replace("-", "/") != f"{path.parent.parent.name}/{path.parent.name}":
         issues.append("месяц публикации и каталог не согласованы")
     if len(WORD.findall(body)) > 300:
         issues.append("выжимка превышает 300 слов")

@@ -19,6 +19,7 @@ export function notePath(note: Note) {
 }
 
 export function formatDate(date: string) {
+  if (date.length === 7) return formatMonth(date);
   return dateFormatter.format(new Date(date));
 }
 
