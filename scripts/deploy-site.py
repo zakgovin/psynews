@@ -102,6 +102,9 @@ def ensure_directory(ftp, directory, prepared):
         ftp.voidcmd("TYPE I")
         if entries.get(directory.name, {}).get("type") != "dir":
             raise ValueError(f"Недоступен каталог на хостинге: {directory}") from error
+        prepared.update(
+            directory.parent / name for name, facts in entries.items() if facts.get("type") == "dir"
+        )
     prepared.add(directory)
 
 
