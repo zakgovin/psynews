@@ -35,3 +35,12 @@ const months = monthLinks(notes, month);
     ))}
   </ol>
 </nav>
+
+<script>
+  document.addEventListener('click', ({ target }) => {
+    if (!(target instanceof Node)) return;
+    for (const picker of document.querySelectorAll<HTMLDetailsElement>('.year-picker[open]')) {
+      if (!picker.contains(target)) picker.open = false;
+    }
+  });
+</script>
