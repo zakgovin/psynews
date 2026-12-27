@@ -55,7 +55,7 @@ jobs:
     if: github.event_name == 'push' || inputs.operation != 'build'
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
