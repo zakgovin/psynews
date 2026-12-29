@@ -12,7 +12,7 @@ doi: 10.17759/jmfp.2025140214
 url: https://doi.org/10.17759/jmfp.2025140214
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 6
 importance_reason: Теоретический обзор объясняет, почему одинаковый офис может по-разному
   восприниматься сотрудниками.

@@ -13,7 +13,7 @@ doi: 10.3390/healthcare13050552
 url: https://doi.org/10.3390/healthcare13050552
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор более двадцати четырёх тысяч участников охватывает профессию
   за пределами привычных выборок медиков.

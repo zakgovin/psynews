@@ -14,7 +14,7 @@ doi: 10.2196/73324
 url: https://doi.org/10.2196/73324
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Интервью выделяют критерии оценки методов в реальных проектах.
 tags:

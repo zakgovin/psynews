@@ -12,7 +12,7 @@ doi: 10.17759/jmfp.2026150304
 url: https://doi.org/10.17759/jmfp.2026150304
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Обзор предлагает темы для исследования переживаний сотрудников
   в ИИ-опосредованном взаимодействии.

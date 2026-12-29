@@ -1,6 +1,8 @@
 journals:
-  "0747-5632": {name: Computers in Human Behavior, topics: [инженерная, социальная]}
-  "1555-4120": {name: Games and Culture, topics: [игры]}
+  "0747-5632": {name: Computers in Human Behavior, topics: [инженерная, социальная, игры, геймдев, зависимости]}
+  "1555-4120": {name: Games and Culture, topics: [игры, геймдев]}
+  "1071-5819": {name: International Journal of Human-Computer Studies, topics: [инженерная, геймдев]}
+  "1046-8781": {name: Simulation & Gaming, topics: [игры, геймдев]}
   "0018-7208": {name: Human Factors, topics: [инженерная]}
   "0021-9010": {name: Journal of Applied Psychology, topics: [организационная]}
   "1076-8998": {name: Journal of Occupational Health Psychology, topics: [организационная, выгорание]}

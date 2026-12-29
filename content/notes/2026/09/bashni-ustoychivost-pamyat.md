@@ -12,7 +12,7 @@ doi: 10.3758/s13423-026-03002-6
 url: https://doi.org/10.3758/s13423-026-03002-6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Трёхмерная реконструкция позволила оценить спонтанное искажение
   зрительной памяти.

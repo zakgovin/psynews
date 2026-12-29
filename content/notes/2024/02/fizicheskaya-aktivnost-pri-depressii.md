@@ -27,7 +27,7 @@ doi: 10.1136/bmj-2023-075847
 url: https://doi.org/10.1136/bmj-2023-075847
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Крупный обзор испытаний сравнивает разные виды нагрузки и оценивает
   надёжность результатов.

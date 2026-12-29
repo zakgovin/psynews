@@ -14,7 +14,7 @@ doi: 10.3389/fpsyg.2024.1298104
 url: https://doi.org/10.3389/fpsyg.2024.1298104
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование сопоставляет состояние руководителей и оценки членов
   рабочих команд в период реальных изменений.

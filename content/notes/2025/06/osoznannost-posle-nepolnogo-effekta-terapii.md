@@ -32,7 +32,7 @@ doi: 10.1016/s2215-0366(25)00105-1
 url: https://doi.org/10.1016/s2215-0366(25)00105-1
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Испытание на трёх британских площадках проверяет вариант помощи
   после завершённого курса другой терапии.

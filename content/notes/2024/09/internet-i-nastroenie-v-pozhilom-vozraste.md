@@ -17,7 +17,7 @@ doi: 10.1016/j.eclinm.2024.102767
 url: https://doi.org/10.1016/j.eclinm.2024.102767
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Международное наблюдение сопоставляет пользование интернетом и
   самочувствие пожилых людей.

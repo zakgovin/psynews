@@ -15,7 +15,7 @@ doi: 10.2196/57418
 url: https://doi.org/10.2196/57418
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор отличает прогноз выраженности симптомов от различения состояний
   человека во времени.

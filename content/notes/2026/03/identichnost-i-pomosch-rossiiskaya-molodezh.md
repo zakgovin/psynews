@@ -14,7 +14,7 @@ doi: 10.17759/sps.2026170107
 url: https://doi.org/10.17759/sps.2026170107
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа отдельно измеряет гражданскую, личную и связанную с близкими
   идентичность.

@@ -11,7 +11,7 @@ doi: 10.1038/s44271-026-00399-7
 url: https://doi.org/10.1038/s44271-026-00399-7
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Три эксперимента различают приоритет материала и способ его извлечения.
 tags:

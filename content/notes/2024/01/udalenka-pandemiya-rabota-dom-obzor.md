@@ -11,7 +11,7 @@ doi: 10.1093/joccuh/uiae005
 url: https://doi.org/10.1093/joccuh/uiae005
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Обзор из разных регионов отделяет удовлетворённость форматом от
   продуктивности и условий работы дома.

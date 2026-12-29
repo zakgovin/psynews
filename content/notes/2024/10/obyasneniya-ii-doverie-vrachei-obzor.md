@@ -13,7 +13,7 @@ doi: 10.2196/53207
 url: https://doi.org/10.2196/53207
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Систематический обзор показывает, почему наличие объяснения само
   по себе мало говорит о том, как врач воспользуется подсказкой.

@@ -15,7 +15,7 @@ doi: 10.1556/2006.2025.00386
 url: https://doi.org/10.1556/2006.2025.00386
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Дневниковые оценки различают эмоции перед игрой, после неё и при
   ограничении времени.

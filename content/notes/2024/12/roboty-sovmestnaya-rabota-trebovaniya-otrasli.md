@@ -17,7 +17,7 @@ doi: 10.3389/frobt.2024.1342130
 url: https://doi.org/10.3389/frobt.2024.1342130
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: В сравнении трёх отраслей эксперты выделили конкретные препятствия
   для внедрения совместных роботов и задачи для обучения работников.

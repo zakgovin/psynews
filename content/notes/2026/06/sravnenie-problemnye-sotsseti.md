@@ -15,7 +15,7 @@ doi: 10.1186/s40359-026-05023-1
 url: https://doi.org/10.1186/s40359-026-05023-1
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор проверяет, как оценка меняется после поправок, при смене
   выборок и инструментов измерения.

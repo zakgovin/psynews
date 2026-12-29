@@ -14,7 +14,7 @@ doi: 10.3389/fdgth.2026.1995984
 url: https://doi.org/10.3389/fdgth.2026.1995984
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Систематический обзор группирует игровые элементы и раздельно оценивает
   вовлечённость и результаты отказа от курения.

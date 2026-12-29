@@ -15,7 +15,7 @@ doi: 10.1186/s12873-024-00950-x
 url: https://doi.org/10.1186/s12873-024-00950-x
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос рассматривает цифровые требования отдельно от обычной рабочей
   вовлечённости и удовлетворённости.

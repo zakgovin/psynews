@@ -12,7 +12,7 @@ doi: 10.2196/69333
 url: https://doi.org/10.2196/69333
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Систематизация отделяет точность выполнения задачи, её скорость
   и удовлетворённость пользователя.

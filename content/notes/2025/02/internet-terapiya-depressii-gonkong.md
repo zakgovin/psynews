@@ -11,7 +11,7 @@ doi: 10.2196/64303
 url: https://doi.org/10.2196/64303
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Рандомизированное испытание проверило культурно адаптированную
   программу в браузере и приложении.

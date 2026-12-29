@@ -11,7 +11,7 @@ doi: 10.1016/j.dib.2026.113355
 url: https://doi.org/10.1016/j.dib.2026.113355
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Данные сохраняют исходную классификацию проблем и записи о проверке
   кодирования.

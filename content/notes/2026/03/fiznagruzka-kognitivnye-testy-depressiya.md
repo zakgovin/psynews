@@ -15,7 +15,7 @@ doi: 10.1186/s12966-026-01902-3
 url: https://doi.org/10.1186/s12966-026-01902-3
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ отличает улучшение в тестах от предполагаемого механизма
   улучшения симптомов.

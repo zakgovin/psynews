@@ -14,7 +14,7 @@ doi: 10.3390/ijerph21060698
 url: https://doi.org/10.3390/ijerph21060698
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Три замера позволяют раздельно оценить вовлечённость и истощение
   у работников двух отраслей.

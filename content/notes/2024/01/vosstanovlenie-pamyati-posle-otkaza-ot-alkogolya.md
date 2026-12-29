@@ -16,7 +16,7 @@ doi: 10.1371/journal.pone.0296043
 url: https://doi.org/10.1371/journal.pone.0296043
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Систематический обзор сравнивает темпы восстановления разных способностей
   у людей с алкогольным расстройством.

@@ -12,7 +12,7 @@ doi: 10.17759/sps.2025160307
 url: https://doi.org/10.17759/sps.2025160307
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Сценарии показали, что аргументация при похожем моральном выборе
   меняется вместе с предметом ситуации.

@@ -45,7 +45,7 @@ doi: 10.1038/s41587-024-02175-6
 url: https://doi.org/10.1038/s41587-024-02175-6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Проект показывает, как массовая коммерческая игра может привлечь
   много людей к научной задаче и дать результаты, пригодные для дальнейшего анализа.

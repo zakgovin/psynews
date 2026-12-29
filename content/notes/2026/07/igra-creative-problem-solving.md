@@ -15,7 +15,7 @@ doi: 10.3390/bs16071214
 url: https://doi.org/10.3390/bs16071214
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Авторы описали, как связали игровую механику с моделью творческого
   решения задач.

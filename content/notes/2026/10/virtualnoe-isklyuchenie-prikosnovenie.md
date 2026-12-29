@@ -15,7 +15,7 @@ doi: 10.3389/fpsyg.2026.1981624
 url: https://doi.org/10.3389/fpsyg.2026.1981624
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Эксперимент сопоставляет эмоциональную реакцию и физиологическое
   восстановление после виртуального исключения.

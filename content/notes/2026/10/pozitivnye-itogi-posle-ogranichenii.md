@@ -17,7 +17,7 @@ doi: 10.3389/fpsyt.2026.1940327
 url: https://doi.org/10.3389/fpsyt.2026.1940327
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Модель роста сопоставляет динамику симптомов и того, замечают ли
   студенты положительные изменения в трудном опыте.

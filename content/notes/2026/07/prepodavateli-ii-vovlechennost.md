@@ -13,7 +13,7 @@ doi: 10.3390/bs16071118
 url: https://doi.org/10.3390/bs16071118
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Трёхволновой опрос различает психологическую готовность включаться
   в работу и отчуждение от неё.

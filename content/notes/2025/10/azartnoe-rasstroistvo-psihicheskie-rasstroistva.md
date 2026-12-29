@@ -13,7 +13,7 @@ doi: 10.1192/j.eurpsy.2025.10122
 url: https://doi.org/10.1192/j.eurpsy.2025.10122
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ рассматривает взрослых из общей популяции, включая тех,
   кто не обращался за лечением.

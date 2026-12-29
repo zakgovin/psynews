@@ -13,7 +13,7 @@ doi: 10.2196/88179
 url: https://doi.org/10.2196/88179
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сравнение на одних и тех же игроках различает объём движения, субъективный
   опыт и удовольствие.

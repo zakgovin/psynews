@@ -11,7 +11,7 @@ doi: 10.17759/exppsy.2024170112
 url: https://doi.org/10.17759/exppsy.2024170112
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Русскоязычная работа разделяет удобство места, среду для общения
   и отдельные проявления профессионального выгорания.

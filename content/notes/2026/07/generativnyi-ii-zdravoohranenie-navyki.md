@@ -10,7 +10,7 @@ doi: 10.2147/jhl.s590498
 url: https://doi.org/10.2147/jhl.s590498
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа систематизирует сообщения об автоматизационном смещении,
   навыках и диагностическом рассуждении.

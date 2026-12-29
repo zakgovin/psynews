@@ -42,6 +42,10 @@ def fetch(url, decode=json.loads):
             except ValueError:
                 delay = 0
             time.sleep(min(max(delay, 2 ** attempt), 60))
+        except (TimeoutError, ConnectionResetError) as exc:
+            if attempt == 2:
+                raise SourceError(str(exc)) from None
+            time.sleep(2 ** attempt)
         except URLError as exc:
             if not isinstance(exc.reason, (TimeoutError, ConnectionResetError)) or attempt == 2:
                 raise SourceError(str(exc.reason)) from None
@@ -61,6 +65,28 @@ def cursor_pages(first_cursor, request):
         yield from rows
         if not rows:
             return
+
+
+def openalex_abstract(row):
+    index = row.get("abstract_inverted_index") or {}
+    words = sorted((position, word) for word, positions in index.items() for position in positions)
+    return clean(" ".join(word for _, word in words))
+
+
+def journal_metadata(dois):
+    # Request only exact DOIs. OpenAlex's filter syntax reserves comma and pipe.
+    wanted = sorted({doi for doi in dois if doi and "," not in doi and "|" not in doi})
+    for start in range(0, len(wanted), 50):
+        batch = wanted[start:start + 50]
+        result = fetch(with_query(
+            "https://api.openalex.org/works",
+            filter="doi:" + "|".join(batch),
+            select="id,doi,language,abstract_inverted_index,best_oa_location,is_retracted",
+            api_key=os.getenv("OPENALEX_API_KEY"), **{"per-page": 50},
+        ))
+        for row in result["results"]:
+            if (doi := normalize_doi(row.get("doi"))) in batch:
+                yield doi, row
 
 
 def openalex(month, topics, _journals):
@@ -89,14 +115,12 @@ def openalex(month, topics, _journals):
                 location = row.get("primary_location") or {}
                 source = location.get("source") or {}
                 oa = row.get("best_oa_location") or {}
-                index = row.get("abstract_inverted_index") or {}
-                words = sorted((position, word) for word, positions in index.items() for position in positions)
                 kind = row["type"]
                 yield Work(
                     title=clean(row.get("display_name")), published=date_value(row.get("publication_date")),
                     url=f"https://doi.org/{doi}" if doi else location.get("landing_page_url") or row["id"],
                     source="openalex", doi=doi, identifiers=[row["id"]], topics=[topic],
-                    abstract=clean(" ".join(word for _, word in words)),
+                    abstract=openalex_abstract(row),
                     authors=[clean(a["author"].get("display_name")) for a in row.get("authorships", [])],
                     journal=clean(source.get("display_name")), language=row.get("language") or "",
                     kind=kind, peer_reviewed=False if kind in {"preprint", "posted-content"} else None,
@@ -210,14 +234,42 @@ def pubmed(month, topics, _journals):
 
 
 def crossref_date(row):
+    dates = []
     for field in ("published-online", "published", "published-print", "issued"):
-        parts = (row.get(field) or {}).get("date-parts", [[]])[0]
-        if len(parts) == 3 and all(isinstance(part, int) for part in parts):
+        for parts in (row.get(field) or {}).get("date-parts") or []:
+            if len(parts) not in (2, 3) or not all(isinstance(part, int) for part in parts):
+                continue
             try:
-                return date(*parts).isoformat()
+                value = date(*parts) if len(parts) == 3 else date(*parts, 1)
             except ValueError:
-                pass
-    return ""
+                continue
+            dates.append(value.isoformat()[:10 if len(parts) == 3 else 7])
+    # Prefer the most precise entry in the first publication month.
+    return min(dates, key=lambda dt: (dt[:7], -len(dt), dt), default="")
+
+
+def crossref_pages(issn, first, last):
+    # Crossref can return a stable cursor while advancing through the result set.
+    # A repeated page is an error, a repeated cursor alone is not.
+    cursor = "*"
+    seen = set()
+    while cursor:
+        response = fetch(with_query(
+            f"https://api.crossref.org/journals/{quote(issn, safe='')}/works",
+            filter=f"from-pub-date:{first},until-pub-date:{last},type:journal-article",
+            select=("DOI,URL,title,published,published-online,published-print,issued,author,abstract,"
+                    "container-title,type,relation,update-to,updated-by"),
+            rows=100, cursor=cursor, mailto=os.getenv("CROSSREF_MAILTO"),
+        ))["message"]
+        rows = response["items"]
+        if not rows:
+            break
+        signature = tuple(item.get("DOI") or item.get("URL") for item in rows)
+        if signature in seen:
+            raise SourceError(f"Crossref повторил страницу журнала {issn}")
+        seen.add(signature)
+        yield from rows
+        cursor = response.get("next-cursor") if len(rows) == 100 else None
 
 
 def crossref(month, topics, journals):
@@ -226,16 +278,12 @@ def crossref(month, topics, journals):
         directions = sorted(set(journal["topics"]) & set(topics))
         if not directions:
             continue
-        def request(cursor):
-            response = fetch(with_query(
-                f"https://api.crossref.org/journals/{quote(issn, safe='')}/works",
-                filter=f"from-pub-date:{first},until-pub-date:{last},type:journal-article",
-                rows=100, cursor=cursor, mailto=os.getenv("CROSSREF_MAILTO"),
-            ))["message"]
-            rows = response["items"]
-            return rows, response.get("next-cursor") if len(rows) == 100 else None
-
-        for row in cursor_pages("*", request):
+        for row in crossref_pages(issn, first, last):
+            if row.get("update-to") or any(
+                update.get("type") in {"retraction", "withdrawal"}
+                for update in row.get("updated-by") or []
+            ):
+                continue
             doi = normalize_doi(row.get("DOI"))
             relations = row.get("relation") or {}
             related = [normalize_doi(item.get("id")) for name in ("is-preprint-of", "has-preprint")

@@ -15,7 +15,7 @@ doi: 10.1038/s41598-025-15301-4
 url: https://doi.org/10.1038/s41598-025-15301-4
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Заранее зарегистрированное исследование разделяет общее проблемное
   употребление алкоголя и выпивку во время игры.

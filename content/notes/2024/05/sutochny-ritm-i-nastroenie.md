@@ -20,7 +20,7 @@ doi: 10.1016/j.ebiom.2024.105094
 url: https://doi.org/10.1016/j.ebiom.2024.105094
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Показания носимых устройств и ежедневные оценки настроения позволяют
   проследить порядок изменений.

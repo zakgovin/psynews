@@ -17,7 +17,7 @@ doi: 10.1556/2006.2025.00397
 url: https://doi.org/10.1556/2006.2025.00397
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Три волны позволяют сравнить изменения внутри человека с устойчивыми
   различиями между игроками.

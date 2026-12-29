@@ -18,7 +18,7 @@ doi: 10.3389/fpubh.2026.1879258
 url: https://doi.org/10.3389/fpubh.2026.1879258
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор проверяет разные форматы программ и показывает разброс оценок.
 tags:

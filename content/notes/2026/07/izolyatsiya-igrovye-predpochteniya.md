@@ -18,7 +18,7 @@ doi: 10.1371/journal.pmen.0000517
 url: https://doi.org/10.1371/journal.pmen.0000517
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Исследование сопоставляет количественный выбор жанров с описанными
   самими игроками предпочтениями.

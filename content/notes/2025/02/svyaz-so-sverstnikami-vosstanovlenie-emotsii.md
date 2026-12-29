@@ -18,7 +18,7 @@ doi: 10.1111/jora.70009
 url: https://doi.org/10.1111/jora.70009
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Повторные оценки в обычной жизни показали, когда связь с окружающими
   сильнее соотносилась с ослаблением неприятных эмоций.

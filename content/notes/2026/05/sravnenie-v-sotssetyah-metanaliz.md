@@ -13,7 +13,7 @@ doi: 10.3389/fpsyg.2026.1825169
 url: https://doi.org/10.3389/fpsyg.2026.1825169
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ сравнивает размеры связей для пяти разных эмоциональных
   и психологических исходов.

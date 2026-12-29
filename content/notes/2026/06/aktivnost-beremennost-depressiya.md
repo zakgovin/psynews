@@ -19,7 +19,7 @@ doi: 10.1186/s12884-026-09426-1
 url: https://doi.org/10.1186/s12884-026-09426-1
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Дозозависимый анализ различает депрессию на поздних сроках и послеродовую
   депрессию.

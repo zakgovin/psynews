@@ -15,7 +15,7 @@ doi: 10.17759/cpp.2024320107
 url: https://doi.org/10.17759/cpp.2024320107
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Русскоязычная работа рассматривает общение с родителями учеников
   вместе с мотивами работы и оценками выгорания.

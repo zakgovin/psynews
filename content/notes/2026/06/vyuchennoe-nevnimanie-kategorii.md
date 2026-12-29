@@ -12,7 +12,7 @@ doi: 10.17759/jmfp.2026150211
 url: https://doi.org/10.17759/jmfp.2026150211
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Теоретический обзор систематизирует подходы к выученному невниманию
   в категориальном научении.

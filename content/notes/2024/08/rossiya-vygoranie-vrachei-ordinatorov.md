@@ -14,7 +14,7 @@ doi: 10.17759/cpp.2024320209
 url: https://doi.org/10.17759/cpp.2024320209
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Российская работа рассматривает выгорание на раннем этапе медицинской
   карьеры вместе с состоянием здоровья и условиями труда.

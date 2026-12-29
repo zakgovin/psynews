@@ -16,7 +16,7 @@ doi: 10.1007/s10926-025-10316-0
 url: https://doi.org/10.1007/s10926-025-10316-0
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос отделяет подачу запроса о рабочих условиях от того, удалось
   ли получить нужную адаптацию.

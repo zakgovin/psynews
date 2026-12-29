@@ -12,7 +12,7 @@ doi: 10.2196/97649
 url: https://doi.org/10.2196/97649
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Пилот различает самоотчёт о доверии и решение следовать конкретному
   совету.

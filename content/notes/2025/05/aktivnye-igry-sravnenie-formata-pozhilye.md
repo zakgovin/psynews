@@ -13,7 +13,7 @@ doi: 10.2196/67314
 url: https://doi.org/10.2196/67314
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Прямое сравнение форматов упражнений помогает отделить ощущение
   нагрузки от привлекательности игрового занятия.

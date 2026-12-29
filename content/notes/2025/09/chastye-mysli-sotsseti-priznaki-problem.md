@@ -16,7 +16,7 @@ doi: 10.1556/2006.2025.00073
 url: https://doi.org/10.1556/2006.2025.00073
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сопоставление двух шкал показывает, какие признаки целесообразно
   разделять при оценке проблемного пользования соцсетями.

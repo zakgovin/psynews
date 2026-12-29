@@ -18,7 +18,7 @@ doi: 10.1007/s11121-024-01757-9
 url: https://doi.org/10.1007/s11121-024-01757-9
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Повторный анализ испытания показывает, как потеря участников влияет
   на устойчивость вывода.

@@ -16,7 +16,7 @@ doi: 10.1038/s41562-025-02275-6
 url: https://doi.org/10.1038/s41562-025-02275-6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Обзор проверил, насколько впечатление об эффекте меняется, если
   учесть, что успешные результаты легче публикуются.

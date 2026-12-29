@@ -12,7 +12,7 @@ doi: 10.3389/fpsyg.2025.1645057
 url: https://doi.org/10.3389/fpsyg.2025.1645057
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос помогает различать организационные условия, которые сочетались
   с разной силой связи цифровой нагрузки и вовлечённости.

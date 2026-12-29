@@ -14,7 +14,7 @@ doi: 10.2196/56650
 url: https://doi.org/10.2196/56650
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор проверяет конкретный сценарий использования приложений и
   онлайн-программ для психического здоровья.

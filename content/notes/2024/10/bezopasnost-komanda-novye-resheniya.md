@@ -11,7 +11,7 @@ doi: 10.1371/journal.pone.0306629
 url: https://doi.org/10.1371/journal.pone.0306629
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос технологических компаний связывает работу над новыми идеями
   с тем, как коллеги общаются и обмениваются информацией.

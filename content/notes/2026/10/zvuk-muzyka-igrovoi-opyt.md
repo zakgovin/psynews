@@ -12,7 +12,7 @@ doi: 10.1371/journal.pone.0361519
 url: https://doi.org/10.1371/journal.pone.0361519
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Обзор отличает общие игровые звуки и добавочный вклад музыки.
 tags:

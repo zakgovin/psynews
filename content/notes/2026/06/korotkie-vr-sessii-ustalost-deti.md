@@ -21,7 +21,7 @@ doi: 10.2196/84013
 url: https://doi.org/10.2196/84013
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Качественный кейс описывает, какие игровые и интерфейсные решения
   выбрали для учёта усталости.

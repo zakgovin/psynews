@@ -15,7 +15,7 @@ doi: 10.1371/journal.pone.0360959
 url: https://doi.org/10.1371/journal.pone.0360959
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Сравнение групп даёт данные о пространственном восприятии в контролируемой
   задаче.

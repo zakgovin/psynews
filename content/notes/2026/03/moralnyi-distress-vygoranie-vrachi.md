@@ -16,7 +16,7 @@ doi: 10.1001/jamanetworkopen.2026.3161
 url: https://doi.org/10.1001/jamanetworkopen.2026.3161
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Национальный опрос сравнивает моральный дистресс с выгоранием и
   намерением уйти с работы.

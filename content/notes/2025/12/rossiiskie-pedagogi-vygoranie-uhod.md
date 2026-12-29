@@ -12,7 +12,7 @@ doi: 10.17759/bppe.2025220420
 url: https://doi.org/10.17759/bppe.2025220420
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос различает смену места работы и желание прекратить преподавать
   и сравнивает разные уровни образования.

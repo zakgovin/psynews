@@ -11,7 +11,7 @@ doi: 10.17759/cpse.2024130305
 url: https://doi.org/10.17759/cpse.2024130305
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Русскоязычная работа проверяет, как форма графических знаков связана
   с их пониманием и движениями глаз.

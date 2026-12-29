@@ -15,7 +15,7 @@ doi: 10.1186/s12877-026-08175-2
 url: https://doi.org/10.1186/s12877-026-08175-2
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование дополняет скрининг здоровья рассказами участников
   о контексте употребления.

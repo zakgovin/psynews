@@ -12,7 +12,7 @@ doi: 10.3389/fpsyg.2026.1830373
 url: https://doi.org/10.3389/fpsyg.2026.1830373
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа сравнивает разные стратегии эмоционального труда будущих
   педагогов.

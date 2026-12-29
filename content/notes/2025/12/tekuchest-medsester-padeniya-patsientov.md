@@ -15,7 +15,7 @@ doi: 10.1001/jamanetworkopen.2025.51223
 url: https://doi.org/10.1001/jamanetworkopen.2025.51223
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Крупный набор данных позволяет сопоставить зарегистрированные падения
   с изменениями кадров на уровне отделений.

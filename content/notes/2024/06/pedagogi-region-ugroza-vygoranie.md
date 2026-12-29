@@ -12,7 +12,7 @@ doi: 10.17759/epps.2024010104
 url: https://doi.org/10.17759/epps.2024010104
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 6
 importance_reason: Русскоязычное сравнение выделяет конкретные проявления выгорания
   в необычных условиях работы.

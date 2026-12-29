@@ -14,7 +14,7 @@ doi: 10.2196/92458
 url: https://doi.org/10.2196/92458
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Исследование разделяет средний уровень и ежедневные колебания при
   возвращении к работе.

@@ -12,7 +12,7 @@ doi: 10.1007/s00170-025-16524-5
 url: https://doi.org/10.1007/s00170-025-16524-5
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос сравнивает мнения работников на предприятиях, которые уже
   внедрили технологию, и там, где её ещё не применяли.

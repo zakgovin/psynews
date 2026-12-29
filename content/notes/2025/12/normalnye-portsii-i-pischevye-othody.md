@@ -17,7 +17,7 @@ doi: 10.1038/s41598-025-28175-3
 url: https://doi.org/10.1038/s41598-025-28175-3
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: В полевых испытаниях взвешивали остатки еды и проверяли сообщения
   в разных городах.

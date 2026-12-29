@@ -11,7 +11,7 @@ doi: 10.17759/chp.2026220308
 url: https://doi.org/10.17759/chp.2026220308
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа выделяет конкретные элементы геймификации, восприятие которых
   связано с благополучием.

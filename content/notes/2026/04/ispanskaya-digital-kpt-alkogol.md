@@ -19,7 +19,7 @@ doi: 10.3389/fdgth.2026.1729049
 url: https://doi.org/10.3389/fdgth.2026.1729049
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Испытание отделяет основной анализ всей группы от предварительных
   результатов завершивших программу.

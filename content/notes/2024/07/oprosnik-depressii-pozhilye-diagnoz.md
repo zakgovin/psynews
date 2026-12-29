@@ -58,7 +58,7 @@ doi: 10.1038/s41598-024-68496-3
 url: https://doi.org/10.1038/s41598-024-68496-3
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сравнение с диагностическим интервью показывает, почему результаты
   скрининга нельзя напрямую считать числом диагнозов.

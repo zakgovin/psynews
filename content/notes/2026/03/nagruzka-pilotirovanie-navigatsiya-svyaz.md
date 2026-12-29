@@ -18,7 +18,7 @@ doi: 10.17759/exppsy.2026190111
 url: https://doi.org/10.17759/exppsy.2026190111
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа предлагает оценивать вклад навигации, связи и пилотирования
   в общую нагрузку.

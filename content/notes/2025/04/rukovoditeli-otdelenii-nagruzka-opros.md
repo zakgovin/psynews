@@ -15,7 +15,7 @@ doi: 10.1177/10519815251326470
 url: https://doi.org/10.1177/10519815251326470
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Повторные опросы показывают, какие связи наблюдались несколько
   лет, а какие менялись.

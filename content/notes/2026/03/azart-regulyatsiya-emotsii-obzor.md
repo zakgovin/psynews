@@ -13,7 +13,7 @@ doi: 10.3390/clinpract16030056
 url: https://doi.org/10.3390/clinpract16030056
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Обзор сопоставляет результаты работ, где регуляцию эмоций измеряли
   сопоставимыми опросниками.

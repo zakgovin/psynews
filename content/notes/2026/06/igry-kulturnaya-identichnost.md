@@ -15,7 +15,7 @@ doi: 10.3389/fpsyg.2026.1855866
 url: https://doi.org/10.3389/fpsyg.2026.1855866
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос разделяет установки и поведение и проверяет, как они связаны
   в разных возрастных подгруппах.

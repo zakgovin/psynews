@@ -20,7 +20,7 @@ doi: 10.1007/s40429-025-00645-8
 url: https://doi.org/10.1007/s40429-025-00645-8
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор отличает посещение лечения от собственно изменений в употреблении
   веществ.

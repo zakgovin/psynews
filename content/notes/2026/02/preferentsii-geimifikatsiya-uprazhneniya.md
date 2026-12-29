@@ -19,7 +19,7 @@ doi: 10.2196/86793
 url: https://doi.org/10.2196/86793
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Интервью перевели мотивационные теории в конкретные предпочтения
   пользователей.

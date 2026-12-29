@@ -11,7 +11,7 @@ doi: 10.3389/fpsyg.2025.1565307
 url: https://doi.org/10.3389/fpsyg.2025.1565307
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос работников IT-компаний сопоставляет оценки руководителей,
   состояние сотрудников и их работу над новшествами.

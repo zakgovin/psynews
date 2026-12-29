@@ -21,7 +21,7 @@ doi: 10.1001/jamainternmed.2025.0522
 url: https://doi.org/10.1001/jamainternmed.2025.0522
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Случайное распределение позволяет сравнить два способа начать лечение
   в больнице.

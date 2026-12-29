@@ -15,7 +15,7 @@ doi: 10.1038/s41562-025-02209-2
 url: https://doi.org/10.1038/s41562-025-02209-2
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Метаанализ случайных испытаний проверил эффект сравнительной информации
   и при отсутствии программы, и поверх другой программы.

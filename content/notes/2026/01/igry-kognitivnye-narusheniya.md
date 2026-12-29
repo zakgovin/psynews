@@ -12,7 +12,7 @@ doi: 10.3389/fnagi.2025.1756970
 url: https://doi.org/10.3389/fnagi.2025.1756970
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ объединяет рандомизированные данные по пожилым людям
   с лёгкими когнитивными нарушениями.

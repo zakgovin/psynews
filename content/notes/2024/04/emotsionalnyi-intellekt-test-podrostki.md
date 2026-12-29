@@ -15,7 +15,7 @@ doi: 10.17759/exppsy.2024170113
 url: https://doi.org/10.17759/exppsy.2024170113
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Авторы отдельно проверили версии для младших и старших школьников
   и сопоставили их с другим тестом тех же способностей.

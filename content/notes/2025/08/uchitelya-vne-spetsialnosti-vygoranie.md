@@ -11,7 +11,7 @@ doi: 10.3389/fpubh.2025.1633952
 url: https://doi.org/10.3389/fpubh.2025.1633952
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа сопоставляет учителей, преподающих английский по специальности
   и вне неё, в крупной сельской выборке.

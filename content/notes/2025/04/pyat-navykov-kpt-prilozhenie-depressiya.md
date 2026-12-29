@@ -29,7 +29,7 @@ doi: 10.1038/s41591-025-03639-1
 url: https://doi.org/10.1038/s41591-025-03639-1
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Крупное рандомизированное испытание проверяет отдельные навыки,
   которые обычно входят в один курс.

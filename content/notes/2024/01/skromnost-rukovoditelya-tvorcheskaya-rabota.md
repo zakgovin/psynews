@@ -13,7 +13,7 @@ doi: 10.3389/fpsyg.2024.1278755
 url: https://doi.org/10.3389/fpsyg.2024.1278755
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Два опроса разных сторон позволяют сравнить оценки руководства,
   мотивации и творческой работы.

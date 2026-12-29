@@ -15,7 +15,7 @@ doi: 10.1098/rsos.241174
 url: https://doi.org/10.1098/rsos.241174
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Работа проверяет связь времени игры и благополучия по записям множества
   игр.

@@ -18,7 +18,7 @@ doi: 10.1111/acer.70212
 url: https://doi.org/10.1111/acer.70212
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: В двух рандомизированных испытаниях отдельно проверяли исходы у
   взрослых с травматическими симптомами и без отбора по ним.

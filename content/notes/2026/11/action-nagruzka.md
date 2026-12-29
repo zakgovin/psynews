@@ -14,7 +14,7 @@ doi: 10.1007/s00426-026-02422-2
 url: https://doi.org/10.1007/s00426-026-02422-2
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Авторы показали на повторном анализе, как классификация игр меняет
   интерпретацию связи с рабочей памятью.

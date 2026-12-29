@@ -39,7 +39,7 @@ doi: 10.1016/j.jaacop.2025.06.009
 url: https://doi.org/10.1016/j.jaacop.2025.06.009
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Пилот разделяет участие в программе и пользу для симптомов у подростков
   школьного возраста.

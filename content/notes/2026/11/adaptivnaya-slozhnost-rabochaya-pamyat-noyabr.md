@@ -19,7 +19,7 @@ doi: 10.3390/bs16112105
 url: https://doi.org/10.3390/bs16112105
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Испытание сравнивает одну и ту же тренировку с изменяемой и фиксированной
   сложностью.

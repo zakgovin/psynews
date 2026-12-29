@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from .catalogue import deduplicate, normalize_doi, normalize_title
-from .sources import CLIENTS, SourceError
+from .sources import CLIENTS, SourceError, journal_metadata, openalex_abstract
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +86,42 @@ def write_report(destination, report):
     Path(file.name).replace(destination)
 
 
+def enrich_journals(candidates, status):
+    pending = {
+        work.doi: work for work in candidates
+        if work.doi and "crossref" in work.sources and "openalex" not in work.sources
+        and (not work.abstract or not work.open_urls)
+    }
+    rejected = set()
+    counts = {"requested": len(pending), "matched": 0, "abstracts": 0, "open_versions": 0}
+    status["journal_lookup"] = counts
+    try:
+        for doi, row in journal_metadata(pending):
+            work = pending[doi]
+            counts["matched"] += 1
+            if row.get("is_retracted"):
+                rejected.add(doi)
+                continue
+            if not work.abstract and (abstract := openalex_abstract(row)):
+                work.abstract = abstract
+                counts["abstracts"] += 1
+            oa = row.get("best_oa_location") or {}
+            urls = {oa.get("landing_page_url"), oa.get("pdf_url")}
+            links = {url for url in urls if url and url.startswith("https://")}
+            if links and not work.open_urls:
+                counts["open_versions"] += 1
+            work.open_urls = sorted(set(work.open_urls) | links)
+            if row.get("id") and row["id"] not in work.identifiers:
+                work.identifiers.append(row["id"])
+            work.sources.append("openalex")
+            work.language = work.language or row.get("language") or ""
+    except (SourceError, KeyError, TypeError, ValueError, TimeoutError) as error:
+        status["status"] = "error"
+        status["error"] = " / ".join(filter(None, (status.get("error"), str(error))))
+    counts["retracted"] = sorted(rejected)
+    return [work for work in candidates if work.doi not in rejected]
+
+
 def collect(month, sources, directions, output):
     first, last = window = month_window(month)
     all_topics = load_config("topics")["topics"]
@@ -102,20 +138,53 @@ def collect(month, sources, directions, output):
         if not query_topics:
             status[name] = {"status": "not_applicable", "received": 0}
             continue
-        received = 0
-        problem = None
-        try:
-            for work in CLIENTS[name](window, query_topics, config["journals"]):
-                if work.title and work.url.startswith("https://") and first <= work.published <= last:
-                    works.append(work)
-                    received += 1
-        except (SourceError, KeyError, TypeError, ValueError, TimeoutError) as error:
-            problem = " ".join(str(error).split())
-        status[name] = {"status": "ok" if problem is None else "error", "received": received}
-        if problem is not None:
-            status[name]["error"] = problem
+        start = len(works)
+        problems = []
+        detail = {}
+        # Isolate requests per journal so a failed source cannot hide later titles.
+        journals = config["journals"]
+        if name in {"crossref", "psyjournals"}:
+            groups = [
+                (issn, {issn: journal}) for issn, journal in journals.items()
+                if set(journal["topics"]).intersection(query_topics)
+                and (name != "psyjournals" or journal.get("psyjournals"))
+            ]
+        else:
+            groups = [(None, journals)]
+        for issn, subset in groups:
+            before = len(works)
+            problem = None
+            try:
+                for work in CLIENTS[name](window, query_topics, subset):
+                    date = work.published
+                    in_month = date == month or (len(date) == 10 and first <= date <= last)
+                    if work.title and work.url.startswith("https://") and in_month:
+                        works.append(work)
+            except (SourceError, KeyError, TypeError, ValueError, TimeoutError) as error:
+                problem = " ".join(str(error).split())
+                problems.append(f"{issn} — {problem}" if issn else problem)
+            if issn:
+                batch = works[before:]
+                detail[issn] = {
+                    "name": journals[issn]["name"],
+                    "received": len(batch),
+                    "pending_abstract": sum(not w.abstract for w in batch),
+                    "status": "error" if problem is not None else "ok",
+                }
+                if problem is not None:
+                    detail[issn]["error"] = problem
+        status[name] = {
+            "status": "error" if problems else ("ok" if groups else "not_applicable"),
+            "received": len(works) - start,
+        }
+        if detail:
+            status[name]["journals"] = detail
+        if problems:
+            status[name]["error"] = " / ".join(problems)
 
     unique, ambiguous = deduplicate(works)
+    if "openalex" in status and "crossref" in status:
+        unique = enrich_journals(unique, status["openalex"])
     identifiers, titles, without_doi = publication_index(ROOT)
     new, existing = [], []
     for work in sorted(unique, key=lambda w: (w.published, normalize_title(w.title), w.doi or ""), reverse=True):

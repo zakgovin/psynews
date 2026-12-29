@@ -22,7 +22,7 @@ doi: 10.1098/rsos.250273
 url: https://doi.org/10.1098/rsos.250273
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Авторы проверили выполнимость очной программы с ролевыми задачами
   для социально тревожных игроков.

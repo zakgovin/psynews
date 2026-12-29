@@ -13,7 +13,7 @@ doi: 10.17759/sps.2024150207
 url: https://doi.org/10.17759/sps.2024150207
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование сравнивает направления связей в двух выборках и различает
   источники учебной мотивации.

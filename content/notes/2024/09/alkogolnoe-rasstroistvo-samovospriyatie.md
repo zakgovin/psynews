@@ -12,7 +12,7 @@ doi: 10.17759/psylaw.2024140316
 url: https://doi.org/10.17759/psylaw.2024140316
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 6
 importance_reason: Русскоязычное исследование сравнивает несколько сторон самовосприятия
   в четырёх небольших группах.

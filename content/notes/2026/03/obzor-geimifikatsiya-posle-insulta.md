@@ -16,7 +16,7 @@ doi: 10.1007/s11517-026-03518-y
 url: https://doi.org/10.1007/s11517-026-03518-y
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Обзор связывает аппаратные возможности, настройку игры и терапевтическую
   задачу.

@@ -12,7 +12,7 @@ doi: 10.2196/44423
 url: https://doi.org/10.2196/44423
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Пользовательские тесты показывают, где игровой сценарий и ожидания
   аудитории могут разойтись с целью психологической программы.

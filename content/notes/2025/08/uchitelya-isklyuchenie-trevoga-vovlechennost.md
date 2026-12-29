@@ -12,7 +12,7 @@ doi: 10.1038/s41598-025-12922-7
 url: https://doi.org/10.1038/s41598-025-12922-7
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Два опроса позволили проследить, как отношения в коллективе и тревога
   о будущем связаны с работой учителей.

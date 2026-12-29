@@ -13,7 +13,7 @@ doi: 10.3389/ijph.2026.1610023
 url: https://doi.org/10.3389/ijph.2026.1610023
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Работа проверяет, измеряют ли одинаковые вопросы рабочие условия
   сопоставимо на разных этапах карьеры.

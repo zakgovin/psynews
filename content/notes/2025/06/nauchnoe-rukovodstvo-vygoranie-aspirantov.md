@@ -9,7 +9,7 @@ doi: 10.17759/pse.2025300308
 url: https://doi.org/10.17759/pse.2025300308
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование различает поддержку самостоятельности, структуру работы,
   давление и хаотичность.

@@ -17,7 +17,7 @@ doi: 10.1136/gpsych-2023-101438
 url: https://doi.org/10.1136/gpsych-2023-101438
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор оценивает потребность гражданского населения в психологической
   помощи в разных условиях.

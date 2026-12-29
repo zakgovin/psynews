@@ -10,7 +10,7 @@ doi: 10.1177/00187208241228049
 url: https://doi.org/10.1177/00187208241228049
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 6
 importance_reason: Разбор поясняет, где простая методика измерения нагрузки требует
   дополнительных показателей.

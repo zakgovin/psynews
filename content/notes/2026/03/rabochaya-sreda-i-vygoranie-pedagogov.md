@@ -10,7 +10,7 @@ doi: 10.17759/epps.2026030104
 url: https://doi.org/10.17759/epps.2026030104
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Опрос разделяет требования работы, доступные ресурсы и разные виды
   профессиональной мотивации.

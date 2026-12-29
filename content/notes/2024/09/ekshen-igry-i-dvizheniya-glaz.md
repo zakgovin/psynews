@@ -14,7 +14,7 @@ doi: 10.16910/jemr.17.3.6
 url: https://doi.org/10.16910/jemr.17.3.6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Обзор отделяет сравнение привычек игроков от исследований, где
   участникам назначали игровую тренировку.

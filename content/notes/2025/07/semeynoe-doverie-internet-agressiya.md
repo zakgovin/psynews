@@ -11,7 +11,7 @@ doi: 10.17759/sps.2025160204
 url: https://doi.org/10.17759/sps.2025160204
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос проверил, меняется ли связь с агрессивностью при разном уровне
   семейной поддержки.

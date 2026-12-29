@@ -19,7 +19,7 @@ doi: 10.3389/fpsyt.2026.1884139
 url: https://doi.org/10.3389/fpsyt.2026.1884139
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Три замера показывают, как менялись статистические связи компонентов
   тревоги и выгорания.

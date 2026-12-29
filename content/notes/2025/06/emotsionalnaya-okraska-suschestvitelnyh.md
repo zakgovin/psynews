@@ -11,7 +11,7 @@ doi: 10.17759/exppsy.2025180212
 url: https://doi.org/10.17759/exppsy.2025180212
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: База ENRuN помогает выбирать русскоязычные слова, контролируя несколько
   свойств их эмоциональной окраски.

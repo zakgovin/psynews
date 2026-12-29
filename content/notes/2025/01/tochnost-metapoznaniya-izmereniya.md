@@ -9,7 +9,7 @@ doi: 10.1038/s41467-025-56117-0
 url: https://doi.org/10.1038/s41467-025-56117-0
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Сравнение 17 показателей помогает выбрать измерение для исследований
   уверенности в своих ответах.

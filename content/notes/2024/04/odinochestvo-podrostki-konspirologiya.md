@@ -14,7 +14,7 @@ doi: 10.1038/s41467-024-47113-x
 url: https://doi.org/10.1038/s41467-024-47113-x
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Почти три десятилетия наблюдений позволили различить исходное одиночество
   и изменение переживания с возрастом.

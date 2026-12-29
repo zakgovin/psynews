@@ -14,7 +14,7 @@ doi: 10.3389/fpsyt.2024.1320592
 url: https://doi.org/10.3389/fpsyt.2024.1320592
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос с повторным замером сравнивает вклад нескольких факторов
   у тех, кто делает спортивные ставки онлайн.

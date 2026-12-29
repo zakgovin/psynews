@@ -17,7 +17,7 @@ doi: 10.1001/jamanetworkopen.2024.35205
 url: https://doi.org/10.1001/jamanetworkopen.2024.35205
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Испытание сравнивает цифровую программу, когнитивно-поведенческую
   терапию у специалиста и обычную помощь.

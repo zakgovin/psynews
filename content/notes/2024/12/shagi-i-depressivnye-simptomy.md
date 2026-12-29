@@ -17,7 +17,7 @@ doi: 10.1001/jamanetworkopen.2024.51208
 url: https://doi.org/10.1001/jamanetworkopen.2024.51208
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор использует объективный подсчёт шагов и отделяет связь при
   наблюдении от эффекта тренировок.

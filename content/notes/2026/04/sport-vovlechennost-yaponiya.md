@@ -14,7 +14,7 @@ doi: 10.5271/sjweh.4303
 url: https://doi.org/10.5271/sjweh.4303
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Продольный анализ различает вовлечённость и снижение продуктивности
   при присутствии на работе.

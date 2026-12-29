@@ -13,7 +13,7 @@ doi: 10.1093/heapol/czaf035
 url: https://doi.org/10.1093/heapol/czaf035
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сводка сравнивает программы вознаграждений с обычной работой и
   с другими организационными изменениями.
