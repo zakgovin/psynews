@@ -86,10 +86,10 @@ def write_report(destination, report):
     Path(file.name).replace(destination)
 
 
-def enrich_journals(candidates, status):
+def enrich_journals(candidates, status, openalex_dois=()):
     pending = {
         work.doi: work for work in candidates
-        if work.doi and "crossref" in work.sources and "openalex" not in work.sources
+        if work.doi and "crossref" in work.sources and work.doi not in openalex_dois
         and (not work.abstract or not work.open_urls)
     }
     rejected = set()
@@ -113,7 +113,8 @@ def enrich_journals(candidates, status):
             work.open_urls = sorted(set(work.open_urls) | links)
             if row.get("id") and row["id"] not in work.identifiers:
                 work.identifiers.append(row["id"])
-            work.sources.append("openalex")
+            if "openalex" not in work.sources:
+                work.sources.append("openalex")
             work.language = work.language or row.get("language") or ""
     except (SourceError, KeyError, TypeError, ValueError, TimeoutError) as error:
         status["status"] = "error"
@@ -184,7 +185,9 @@ def collect(month, sources, directions, output):
 
     unique, ambiguous = deduplicate(works)
     if "openalex" in status and "crossref" in status:
-        unique = enrich_journals(unique, status["openalex"])
+        # A merged record may include OpenAlex only for a related preprint.
+        openalex_dois = {w.doi for w in works if w.source == "openalex" and w.doi}
+        unique = enrich_journals(unique, status["openalex"], openalex_dois)
     identifiers, titles, without_doi = publication_index(ROOT)
     new, existing = [], []
     for work in sorted(unique, key=lambda w: (w.published, normalize_title(w.title), w.doi or ""), reverse=True):

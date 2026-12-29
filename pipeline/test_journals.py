@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,6 +10,31 @@ from .catalogue import Work
 
 
 class JournalCollection(unittest.TestCase):
+    @patch("pipeline.sources.time.sleep")
+    @patch("pipeline.sources.urlopen")
+    def test_interrupted_response_retries_then_reports_failure(self, urlopen, sleep):
+        response = urlopen.return_value.__enter__.return_value
+        response.read.side_effect = IncompleteRead(b"partial", 15)
+        with self.assertRaises(sources.SourceError):
+            sources.fetch("https://example.org/article")
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    @patch("pipeline.collect.journal_metadata")
+    def test_openalex_preprint_does_not_mask_article(self, lookup):
+        article = Work("Study", "2005-04", "https://doi.org/10.1000/a", "crossref", [], [],
+                       doi="10.1000/a", related_dois=["10.1000/p"])
+        preprint = Work("Study", "2005-04", "https://doi.org/10.1000/p", "openalex", [], [],
+                        doi="10.1000/p", peer_reviewed=False, abstract="Preprint")
+        known = Work("Known", "2005-04", "https://doi.org/10.1000/k", "crossref", [], [],
+                     doi="10.1000/k")
+        merged, _ = collect.deduplicate([article, preprint, known])
+        lookup.return_value = [(article.doi, {"abstract_inverted_index": {"Article": [0]}})]
+        result = collect.enrich_journals(merged, {}, {preprint.doi, known.doi})
+        self.assertEqual(list(lookup.call_args.args[0]), [article.doi])
+        self.assertEqual(result[0].abstract, "Article")
+        self.assertEqual(result[0].sources, ["crossref", "openalex"])
+
     def test_partial_date_is_not_fabricated(self):
         dates = {"published": {"date-parts": [[2003]]}}
         self.assertEqual(sources.crossref_date(dates), "")

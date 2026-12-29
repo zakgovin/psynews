@@ -2,6 +2,7 @@ import json
 import os
 import time
 from calendar import month_abbr
+from http.client import IncompleteRead
 from html.parser import HTMLParser
 from datetime import date, timedelta
 from urllib.error import HTTPError, URLError
@@ -42,7 +43,7 @@ def fetch(url, decode=json.loads):
             except ValueError:
                 delay = 0
             time.sleep(min(max(delay, 2 ** attempt), 60))
-        except (TimeoutError, ConnectionResetError) as exc:
+        except (TimeoutError, ConnectionResetError, IncompleteRead) as exc:
             if attempt == 2:
                 raise SourceError(str(exc)) from None
             time.sleep(2 ** attempt)
