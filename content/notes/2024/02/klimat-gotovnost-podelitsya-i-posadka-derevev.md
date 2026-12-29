@@ -1,0 +1,290 @@
+---
+title: В 63 странах призывы к защите климата влияли на готовность делиться сведениями, но не усилили помощь
+  в посадке деревьев
+original_title: 'Addressing climate change with behavioral science: A global intervention tournament in
+  63 countries'
+authors:
+- Madalina Vlasceanu
+- Kimberly C. Doell
+- Joseph B. Bak-Coleman
+- Boryana Todorova
+- Michael M. Berkebile-Weinberg
+- Samantha J. Grayson
+- Yash Patel
+- Danielle Goldwert
+- Yifei Pei
+- Alek Chakroff
+- Ekaterina Pronizius
+- Karlijn L. van den Broek
+- Denisa Vlasceanu
+- Sara Constantino
+- Michael J. Morais
+- Philipp Schumann
+- Steve Rathje
+- Ke Fang
+- Salvatore Maria Aglioti
+- Mark Alfano
+- Andy J. Alvarado-Yepez
+- Angélica Andersen
+- Frederik Anseel
+- Matthew A. J. Apps
+- Chillar Asadli
+- Fonda Jane Awuor
+- Flavio Azevedo
+- Piero Basaglia
+- Jocelyn J. Bélanger
+- Sebastian Berger
+- Paul Bertin
+- Michał Białek
+- Olga Bialobrzeska
+- Michelle Blaya-Burgo
+- Daniëlle N. M. Bleize
+- Simen Bø
+- Lea Boecker
+- Paulo S. Boggio
+- Sylvie Borau
+- Björn Bos
+- Ayoub Bouguettaya
+- Markus Brauer
+- Cameron Brick
+- Tymofii Brik
+- Roman Briker
+- Tobias Brosch
+- Ondrej Buchel
+- Daniel Buonauro
+- Radhika Butalia
+- Héctor Carvacho
+- Sarah A. E. Chamberlain
+- Hang-Yee Chan
+- Dawn Chow
+- Dongil Chung
+- Luca Cian
+- Noa Cohen-Eick
+- Luis Sebastian Contreras-Huerta
+- Davide Contu
+- Vladimir Cristea
+- Jo Cutler
+- Silvana D'Ottone
+- Jonas De Keersmaecker
+- Sarah Delcourt
+- Sylvain Delouvée
+- Kathi Diel
+- Benjamin D. Douglas
+- Moritz A. Drupp
+- Shreya Dubey
+- Jānis Ekmanis
+- Christian T. Elbaek
+- Mahmoud Elsherif
+- Iris M. Engelhard
+- Yannik A. Escher
+- Tom W. Etienne
+- Laura Farage
+- Ana Rita Farias
+- Stefan Feuerriegel
+- Andrej Findor
+- Lucia Freira
+- Malte Friese
+- Neil Philip Gains
+- Albina Gallyamova
+- Sandra J. Geiger
+- Oliver Genschow
+- Biljana Gjoneska
+- Theofilos Gkinopoulos
+- Beth Goldberg
+- Amit Goldenberg
+- Sarah Gradidge
+- Simone Grassini
+- Kurt Gray
+- Sonja Grelle
+- Siobhán M. Griffin
+- Lusine Grigoryan
+- Ani Grigoryan
+- Dmitry Grigoryev
+- June Gruber
+- Johnrev Guilaran
+- Britt Hadar
+- Ulf J.J. Hahnel
+- Eran Halperin
+- Annelie J. Harvey
+- Christian A. P. Haugestad
+- Aleksandra M. Herman
+- Hal E. Hershfield
+- Toshiyuki Himichi
+- Donald W. Hine
+- Wilhelm Hofmann
+- Lauren Howe
+- Enma T. Huaman-Chulluncuy
+- Guanxiong Huang
+- Tatsunori Ishii
+- Ayahito Ito
+- Fanli Jia
+- John T. Jost
+- Veljko Jovanović
+- Dominika Jurgiel
+- Ondřej Kácha
+- Reeta Kankaanpää
+- Jaroslaw Kantorowicz
+- Elena Kantorowicz-Reznichenko
+- Keren Kaplan Mintz
+- Ilker Kaya
+- Ozgur Kaya
+- Narine Khachatryan
+- Anna Klas
+- Colin Klein
+- Christian A. Klöckner
+- Lina Koppel
+- Alexandra I. Kosachenko
+- Emily J. Kothe
+- Ruth Krebs
+- Amy R. Krosch
+- Andre P.M. Krouwel
+- Yara Kyrychenko
+- Maria Lagomarsino
+- Claus Lamm
+- Florian Lange
+- Julia Lee Cunningham
+- Jeffrey Lees
+- Tak Yan Leung
+- Neil Levy
+- Patricia L. Lockwood
+- Chiara Longoni
+- Alberto López Ortega
+- David D. Loschelder
+- Jackson G. Lu
+- Yu Luo
+- Joseph Luomba
+- Annika E. Lutz
+- Johann M. Majer
+- Ezra Markowitz
+- Abigail A. Marsh
+- Karen Louise Mascarenhas
+- Bwambale Mbilingi
+- Winfred Mbungu
+- Cillian McHugh
+- Marijn H.C. Meijers
+- Hugo Mercier
+- Fenant Laurent Mhagama
+- Katerina Michalakis
+- Nace Mikus
+- Sarah Milliron
+- Panagiotis Mitkidis
+- Fredy S. Monge-Rodríguez
+- Youri L. Mora
+- David Moreau
+- Kosuke Motoki
+- Manuel Moyano
+- Mathilde Mus
+- Joaquin Navajas
+- Tam Luong Nguyen
+- Dung Minh Nguyen
+- Trieu Nguyen
+- Laura Niemi
+- Sari R. R. Nijssen
+- Gustav Nilsonne
+- Jonas P. Nitschke
+- Laila Nockur
+- Ritah Okura
+- Sezin Öner
+- Asil Ali Özdoğru
+- Helena Palumbo
+- Costas Panagopoulos
+- Maria Serena Panasiti
+- Philip Pärnamets
+- Mariola Paruzel-Czachura
+- Yuri G. Pavlov
+- César Payán-Gómez
+- Adam R. Pearson
+- Leonor Pereira da Costa
+- Hannes M. Petrowsky
+- Stefan Pfattheicher
+- Nhat Tan Pham
+- Vladimir Ponizovskiy
+- Clara Pretus
+- Gabriel G. Rêgo
+- Ritsaart Reimann
+- Shawn A. Rhoads
+- Julian Riano-Moreno
+- Isabell Richter
+- Jan Philipp Röer
+- Jahred Rosa-Sullivan
+- Robert M. Ross
+- Anandita Sabherwal
+- Toshiki Saito
+- Oriane Sarrasin
+- Nicolas Say
+- Katharina Schmid
+- Michael T. Schmitt
+- Philipp Schoenegger
+- Christin Scholz
+- Mariah G. Schug
+- Stefan Schulreich
+- Ganga Shreedhar
+- Eric Shuman
+- Smadar Sivan
+- Hallgeir Sjåstad
+- Meikel Soliman
+- Katia Soud
+- Tobia Spampatti
+- Gregg Sparkman
+- Ognen Spasovski
+- Samantha K. Stanley
+- Jessica A. Stern
+- Noel Strahm
+- Yasushi Suko
+- Sunhae Sul
+- Stylianos Syropoulos
+- Neil C. Taylor
+- Elisa Tedaldi
+- Gustav Tinghög
+- Luu Duc Toan Huynh
+- Giovanni Antonio Travaglino
+- Manos Tsakiris
+- İlayda Tüter
+- Michael Tyrala
+- Özden Melis Uluğ
+- Arkadiusz Urbanek
+- Danila Valko
+- Sander van der Linden
+- Kevin van Schie
+- Aart van Stekelenburg
+- Edmunds Vanags
+- Daniel Västfjäll
+- Stepan Vesely
+- Jáchym Vintr
+- Marek Vranka
+- Patrick Otuo Wanguche
+- Robb Willer
+- Adrian Dominik Wojcik
+- Rachel Xu
+- Anjali Yadav
+- Magdalena Zawisza
+- Xian Zhao
+- Jiaying Zhao
+- Dawid Żuk
+- Jay J. Van Bavel
+journal: Science Advances
+published: '2024-02-07'
+doi: 10.1126/sciadv.adj5778
+url: https://doi.org/10.1126/sciadv.adj5778
+language: en
+peer_reviewed: true
+basis: fulltext
+importance: 10
+importance_reason: Эксперимент сопоставил отклик на климатические сообщения в ответах на вопросы и в действиях,
+  требовавших времени.
+tags:
+- социальная
+- мотивация
+- принятие решений
+- эмоции
+- эксперимент
+run: archive-2024
+---
+
+**Главное.** Можно ли одним обращением побудить людей рассказывать о защите климата и тратить силы на помощь? Среди проверенных подходов некоторые усиливали готовность делиться информацией, но ни один не увеличил объём выполненной работы.
+
+**Что и как изучали.** В исследовании с 59440 участниками из 63 стран сравнили 11 подходов с контрольным условием. Помимо ответов о взглядах и намерениях люди могли выполнить до восьми страниц заданий. Каждая завершённая страница обеспечивала посадку дерева за счёт пожертвования.
+
+**Результаты.** Сильнее всего готовность делиться сведениями росла после обращения к неприятным эмоциям. При этом после некоторых воздействий участники выполняли даже меньше страниц, чем в контрольном условии.
+
+**Ограничения.** Одно задание не охватывает все способы помощи. Время, потраченное на чтение обращения, могло оставить участникам меньше времени на работу.
