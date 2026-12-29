@@ -15,7 +15,7 @@ doi: 10.3928/00989134-20250603-03
 url: https://doi.org/10.3928/00989134-20250603-03
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследователи собрали барьеры у пожилых людей с небольшим доходом,
   включая тех, кто не пользовался колонками.

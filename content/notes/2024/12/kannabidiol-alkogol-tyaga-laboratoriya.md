@@ -19,7 +19,7 @@ doi: 10.1038/s41380-024-02869-y
 url: https://doi.org/10.1038/s41380-024-02869-y
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Рандомизированный эксперимент проверяет кратковременную тягу после
   связанных с алкоголем сигналов.

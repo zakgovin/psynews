@@ -14,7 +14,7 @@ doi: 10.1186/s40359-024-01545-8
 url: https://doi.org/10.1186/s40359-024-01545-8
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование оценивает работу с эмоциями среди офисных сотрудников,
   которые не контактируют с внешними клиентами.

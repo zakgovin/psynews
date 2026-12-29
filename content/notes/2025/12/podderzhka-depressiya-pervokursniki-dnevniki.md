@@ -14,7 +14,7 @@ doi: 10.3389/fpsyg.2025.1676105
 url: https://doi.org/10.3389/fpsyg.2025.1676105
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сходная картина в дневниках и многомесячном опросе помогает увидеть
   связь на разных интервалах.

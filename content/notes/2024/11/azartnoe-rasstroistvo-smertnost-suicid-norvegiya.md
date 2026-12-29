@@ -16,7 +16,7 @@ doi: 10.1016/j.lanepe.2024.101127
 url: https://doi.org/10.1016/j.lanepe.2024.101127
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Исследование сравнивает смертность у пациентов с азартным расстройством
   с общей популяцией и рядом клинических групп.

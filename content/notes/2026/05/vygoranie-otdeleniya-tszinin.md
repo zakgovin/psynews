@@ -15,7 +15,7 @@ doi: 10.1186/s12889-026-27711-8
 url: https://doi.org/10.1186/s12889-026-27711-8
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа сравнивает профили выгорания с учётом больницы и профессии.
 tags:

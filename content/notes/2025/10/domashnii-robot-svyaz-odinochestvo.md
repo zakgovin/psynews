@@ -12,7 +12,7 @@ doi: 10.2196/74422
 url: https://doi.org/10.2196/74422
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Японское испытание проверило устройство для общения не в учреждении,
   а в домашних условиях.

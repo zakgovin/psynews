@@ -11,7 +11,7 @@ doi: 10.17759/sps.2025160311
 url: https://doi.org/10.17759/sps.2025160311
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование проверило, насколько сопоставимо работает шкала при
   использовании в двух странах.

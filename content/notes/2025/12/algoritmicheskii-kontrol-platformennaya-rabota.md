@@ -13,7 +13,7 @@ doi: 10.3390/bs16010033
 url: https://doi.org/10.3390/bs16010033
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: В опросе работников цифровых платформ отделили перестройку работы
   ради развития от перестройки ради избегания ошибок.

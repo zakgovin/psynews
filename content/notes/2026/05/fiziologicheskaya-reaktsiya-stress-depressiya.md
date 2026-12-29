@@ -17,7 +17,7 @@ doi: 10.1037/bul0000529
 url: https://doi.org/10.1037/bul0000529
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Большой метаанализ сравнивает физиологические показатели и виды
   стрессовых заданий.

@@ -13,7 +13,7 @@ doi: 10.3389/fpubh.2026.1894195
 url: https://doi.org/10.3389/fpubh.2026.1894195
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа показывает, как совместное проектирование со студентами
   сочетает учебные задачи и игровой сюжет.

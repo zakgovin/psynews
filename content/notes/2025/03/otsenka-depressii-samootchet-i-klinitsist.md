@@ -18,7 +18,7 @@ doi: 10.1017/s2045796025000095
 url: https://doi.org/10.1017/s2045796025000095
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Метаанализ сопоставляет два способа измерить эффект в одних и тех
   же испытаниях.

@@ -12,7 +12,7 @@ doi: 10.3390/bs16030418
 url: https://doi.org/10.3390/bs16030418
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос разделяет индивидуальное чувство безопасности и оценку командного
   взаимодействия.

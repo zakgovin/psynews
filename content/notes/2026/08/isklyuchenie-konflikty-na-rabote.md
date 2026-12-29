@@ -20,7 +20,7 @@ doi: 10.1002/hsr2.73051
 url: https://doi.org/10.1002/hsr2.73051
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос разделяет роль самооценки и психологического дистресса для
   разных исходов.

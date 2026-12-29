@@ -15,7 +15,7 @@ doi: 10.1556/2006.2025.00025
 url: https://doi.org/10.1556/2006.2025.00025
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Длительное наблюдение отдельно проверяет связи между людьми и изменения
   внутри одного человека.

@@ -13,7 +13,7 @@ doi: 10.1037/xge0001817
 url: https://doi.org/10.1037/xge0001817
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Эксперимент отдельно измерил быстрые изменения выбора и то, что
   сохраняется при следующей проверке.

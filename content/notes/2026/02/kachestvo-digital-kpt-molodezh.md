@@ -19,7 +19,7 @@ doi: 10.1186/s13034-026-01042-3
 url: https://doi.org/10.1186/s13034-026-01042-3
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Сетевой метаанализ различает оценку эффекта и вероятность высокого
   места в рейтинге вмешательств.

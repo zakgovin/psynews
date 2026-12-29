@@ -16,7 +16,7 @@ doi: 10.1007/s00787-026-03085-5
 url: https://doi.org/10.1007/s00787-026-03085-5
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Четыре волны позволяют сравнить траектории игровых и сопутствующих
   симптомов.

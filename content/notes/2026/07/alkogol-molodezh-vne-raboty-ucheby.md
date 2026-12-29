@@ -16,7 +16,7 @@ doi: 10.1186/s12889-026-28739-6
 url: https://doi.org/10.1186/s12889-026-28739-6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор отдельно сравнивает расстройство и разные показатели тяжёлого
   употребления.

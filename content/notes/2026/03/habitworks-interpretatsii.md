@@ -14,7 +14,7 @@ doi: 10.1037/ccp0000996
 url: https://doi.org/10.1037/ccp0000996
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Рандомизированный эксперимент отделяет эффект на интерпретации
   и функциональные ограничения от эффекта на симптомы.

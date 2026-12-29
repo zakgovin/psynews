@@ -15,7 +15,7 @@ doi: 10.1186/s12913-024-11906-z
 url: https://doi.org/10.1186/s12913-024-11906-z
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос проверяет, сохраняется ли связь раздражения из-за технологий
   и истощения при учёте общей рабочей нагрузки.

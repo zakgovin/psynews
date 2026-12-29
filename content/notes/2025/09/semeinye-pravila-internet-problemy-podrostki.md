@@ -14,7 +14,7 @@ doi: 10.2196/64252
 url: https://doi.org/10.2196/64252
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Четыре опроса позволяют сравнить появление признаков проблемного
   использования у младших и старших подростков.

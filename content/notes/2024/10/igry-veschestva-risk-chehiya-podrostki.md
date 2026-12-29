@@ -15,7 +15,7 @@ doi: 10.1556/2006.2024.00045
 url: https://doi.org/10.1556/2006.2024.00045
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Репрезентативный школьный опрос сравнивает разные вещества и выделяет
   отдельно симптомы игрового расстройства.

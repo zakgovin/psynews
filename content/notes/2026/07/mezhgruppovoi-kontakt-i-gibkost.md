@@ -13,7 +13,7 @@ doi: 10.1111/bjso.70113
 url: https://doi.org/10.1111/bjso.70113
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Предварительно зарегистрированные эксперименты проверяют перенос
   на мышление, а не только на оценку другой группы.

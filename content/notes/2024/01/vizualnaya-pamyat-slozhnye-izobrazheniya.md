@@ -11,7 +11,7 @@ doi: 10.1038/s44271-023-00048-3
 url: https://doi.org/10.1038/s44271-023-00048-3
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Работа связала исследования памяти на простых цветах и углах с
   экспериментами на изображениях, которые различались сразу по нескольким признакам.

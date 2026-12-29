@@ -14,7 +14,7 @@ doi: 10.3389/fpubh.2026.1869989
 url: https://doi.org/10.3389/fpubh.2026.1869989
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Крупный опрос в отделениях неотложной помощи сравнивает рабочие
   нагрузки и семейные условия.

@@ -16,7 +16,7 @@ doi: 10.1038/s41598-024-55468-w
 url: https://doi.org/10.1038/s41598-024-55468-w
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Крупный опрос рассматривает физические жалобы вместе с рабочим
   стрессом, выгоранием и депрессивными симптомами.

@@ -17,7 +17,7 @@ doi: 10.1001/jamapediatrics.2024.3039
 url: https://doi.org/10.1001/jamapediatrics.2024.3039
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ показывает, насколько распространены психологические
   трудности среди молодых людей с длительной болью.

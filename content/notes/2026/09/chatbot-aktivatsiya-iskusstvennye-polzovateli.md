@@ -16,7 +16,7 @@ doi: 10.2196/94781
 url: https://doi.org/10.2196/94781
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Дизайн проверяет соблюдение процедуры отдельно от эффективности
   лечения.

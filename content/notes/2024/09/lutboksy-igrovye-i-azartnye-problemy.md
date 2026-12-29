@@ -16,7 +16,7 @@ doi: 10.2196/57304
 url: https://doi.org/10.2196/57304
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Опрос рассматривает три разных показателя у людей с опытом видеоигр,
   покупок лутбоксов и азартной игры онлайн.

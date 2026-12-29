@@ -11,7 +11,7 @@ doi: 10.1007/s10608-026-10779-2
 url: https://doi.org/10.1007/s10608-026-10779-2
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Повторный анализ испытания различает эффект программы и связи изменений
   в симптомах.

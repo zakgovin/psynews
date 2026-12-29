@@ -12,7 +12,7 @@ doi: 10.3389/fpsyg.2026.1767967
 url: https://doi.org/10.3389/fpsyg.2026.1767967
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Трёхволновой дизайн сравнивает организационные ресурсы и уверенность
   сотрудника в работе с ИИ.

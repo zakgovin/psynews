@@ -20,7 +20,7 @@ doi: 10.1016/j.amepre.2024.11.010
 url: https://doi.org/10.1016/j.amepre.2024.11.010
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Исследование сравнивает изменения по годам и штатам у людей с расстройствами
   употребления веществ.

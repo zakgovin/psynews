@@ -13,7 +13,7 @@ doi: 10.1186/s13722-026-00656-4
 url: https://doi.org/10.1186/s13722-026-00656-4
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Пять замеров позволяют сравнить исходный мотив с последующим изменением
   тяжести проблем.

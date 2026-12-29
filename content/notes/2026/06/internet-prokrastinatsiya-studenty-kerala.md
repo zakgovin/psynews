@@ -13,7 +13,7 @@ doi: 10.17759/pse.2026310307
 url: https://doi.org/10.17759/pse.2026310307
 language: ru
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Опрос сопоставляет выраженность обоих показателей и отдельно проверяет
   различия между студентами и студентками.

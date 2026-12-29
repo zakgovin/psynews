@@ -11,7 +11,7 @@ doi: 10.1111/bjso.70128
 url: https://doi.org/10.1111/bjso.70128
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ сравнивает воспринимаемую теплоту и компетентность в
   разных исследованиях.

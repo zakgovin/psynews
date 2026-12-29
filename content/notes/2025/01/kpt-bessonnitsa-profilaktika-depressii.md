@@ -24,7 +24,7 @@ doi: 10.1371/journal.pmed.1004510
 url: https://doi.org/10.1371/journal.pmed.1004510
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Крупное испытание измеряет новые случаи депрессии за год и сравнивает
   две программы одинаковой длительности.

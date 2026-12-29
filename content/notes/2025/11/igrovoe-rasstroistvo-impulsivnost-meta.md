@@ -17,7 +17,7 @@ doi: 10.1177/00048674251388779
 url: https://doi.org/10.1177/00048674251388779
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ исследует одну черту личности и показывает, насколько
   результаты зависят от измерительных шкал.

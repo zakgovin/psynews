@@ -15,7 +15,7 @@ doi: 10.1002/wps.70065
 url: https://doi.org/10.1002/wps.70065
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Модель учитывает несколько сроков наблюдения и показывает, где
   данных для дальних прогнозов меньше.

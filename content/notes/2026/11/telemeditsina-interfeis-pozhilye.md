@@ -18,7 +18,7 @@ doi: 10.2196/96315
 url: https://doi.org/10.2196/96315
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Работа показывает, как тесты с пользователями меняют интерфейс
   до внедрения программы.

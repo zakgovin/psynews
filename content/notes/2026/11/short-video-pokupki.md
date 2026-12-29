@@ -12,7 +12,7 @@ doi: 10.3389/fpsyt.2026.1957045
 url: https://doi.org/10.3389/fpsyt.2026.1957045
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Три волны наблюдений позволили проверить последовательность связей
   и измерить роль мотива справиться с эмоциями.

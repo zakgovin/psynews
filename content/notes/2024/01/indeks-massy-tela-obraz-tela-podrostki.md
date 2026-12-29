@@ -19,7 +19,7 @@ doi: 10.1016/s2215-0366(23)00365-6
 url: https://doi.org/10.1016/s2215-0366(23)00365-6
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Длительное наблюдение за британской когортой помогает понять связь
   веса и образа тела с самочувствием.

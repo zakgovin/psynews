@@ -14,7 +14,7 @@ doi: 10.1111/bjso.70075
 url: https://doi.org/10.1111/bjso.70075
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Фото и прогулочные интервью помогают понять, где происходят межгрупповые
   контакты в повседневности.

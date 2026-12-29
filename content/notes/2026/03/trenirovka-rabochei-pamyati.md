@@ -12,7 +12,7 @@ doi: 10.1038/s41746-026-02478-9
 url: https://doi.org/10.1038/s41746-026-02478-9
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Метаанализ сопоставляет поведенческие результаты с изменениями
   активности мозга.

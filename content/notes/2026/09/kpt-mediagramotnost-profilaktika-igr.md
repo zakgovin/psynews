@@ -19,7 +19,7 @@ doi: 10.1001/jamanetworkopen.2026.31942
 url: https://doi.org/10.1001/jamanetworkopen.2026.31942
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 9
 importance_reason: Крупное школьное испытание различает профилактику в общей группе
   и у подростков с признаками высокого риска.

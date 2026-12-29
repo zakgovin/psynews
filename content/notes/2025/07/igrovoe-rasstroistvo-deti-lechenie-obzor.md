@@ -14,7 +14,7 @@ doi: 10.5765/jkacap.250014
 url: https://doi.org/10.5765/jkacap.250014
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Обзор выявляет, какие вмешательства изучали и почему пока трудно
   сравнивать результаты у детей.

@@ -12,7 +12,7 @@ doi: 10.1037/xhp0001347
 url: https://doi.org/10.1037/xhp0001347
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 8
 importance_reason: Первый анализ повторился на независимых данных, а визуальное сходство
   предметов учли отдельно.

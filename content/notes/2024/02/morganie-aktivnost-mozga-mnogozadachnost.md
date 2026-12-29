@@ -14,7 +14,7 @@ doi: 10.3390/s24041082
 url: https://doi.org/10.3390/s24041082
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Пилот показывает, можно ли измерять нагрузку по естественному поведению
   без дополнительных сигналов.

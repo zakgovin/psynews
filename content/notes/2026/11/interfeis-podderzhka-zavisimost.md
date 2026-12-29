@@ -19,7 +19,7 @@ doi: 10.3389/fdgth.2026.2016837
 url: https://doi.org/10.3389/fdgth.2026.2016837
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Интервью выявили конкретные препятствия для использования платформы
   в условиях ограниченных ресурсов.

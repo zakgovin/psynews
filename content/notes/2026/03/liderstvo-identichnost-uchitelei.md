@@ -11,7 +11,7 @@ doi: 10.3389/fpsyg.2026.1810228
 url: https://doi.org/10.3389/fpsyg.2026.1810228
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Модель разделяет ощущение профессиональной эффективности, принадлежность
   и ценности.

@@ -20,7 +20,7 @@ doi: 10.3389/fdgth.2025.1640366
 url: https://doi.org/10.3389/fdgth.2025.1640366
 language: en
 peer_reviewed: true
-basis: abstract
+basis: fulltext
 importance: 7
 importance_reason: Эксперимент отдельно измерял, что подростки узнали, и как они оценили
   сайт.
