@@ -11,7 +11,7 @@ const { note, single = false } = Astro.props;
 const { data } = note;
 const { Content } = await render(note);
 const month = data.published.slice(0, 7);
-const original = data.doi ? `https://doi.org/${data.doi}` : data.url;
+const original = data.doi ? `https://doi.org/${data.doi.split('/').map(encodeURIComponent).join('/')}` : data.url;
 const type = studyType(note);
 const visibleTags = tagsOf(note).filter((tag) => tag !== type && tag !== 'препринт');
 ---
